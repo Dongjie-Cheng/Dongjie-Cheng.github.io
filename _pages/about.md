@@ -6,7 +6,7 @@ redirect_from:
   - /about.html
 ---
 
-* I’m **Dongjie Cheng (程东杰)**, a PhD student in the Department of Computing at **The Hong Kong Polytechnic University (PolyU)**, advised by [**Prof. Wenjie Li**](https://www4.comp.polyu.edu.hk/~cswjli/) and [**Prof. Yongqi Li**](https://liyongqi67.github.io/). I received my **B.Eng.** in **Artificial Intelligence** from **Sichuan University**.
+* I’m **Dongjie Cheng**, a PhD student in the Department of Computing at **The Hong Kong Polytechnic University (PolyU)**, advised by [**Prof. Wenjie Li**](https://www4.comp.polyu.edu.hk/~cswjli/) and [**Prof. Yongqi Li**](https://liyongqi67.github.io/). I received my **B.Eng.** in **Artificial Intelligence** from **Sichuan University**.
 * My research interests lie in the **Multimodal Large Language Models** and **Unified Multimodal Models**. I also always maintain an open mind and am willing to learn new things. You can find my main research interests on <a href='https://scholar.google.com/citations?user=s6x7gQcAAAAJ'><img src="https://img.shields.io/badge/Citations-426-blue.svg?logo=google-scholar"></a>
 
 # 🔥 News
