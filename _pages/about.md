@@ -289,7 +289,8 @@ redirect_from:
       <h3 class="ed-timeline__org">The Hong Kong Polytechnic University (PolyU)</h3>
       <span class="ed-timeline__date ed-timeline__date--active">Sep 2025 – Present</span>
     </div>
-    <p class="ed-timeline__detail"><em>PhD Student</em> · Supervisors: <strong>Prof. Wenjie Li</strong>, <strong>Prof. Yongqi Li</strong></p>
+    <p class="ed-timeline__detail"><em>PhD Student</em></p>
+    <p class="ed-timeline__sup">Supervisors: <strong>Prof. Wenjie Li</strong>, <strong>Prof. Yongqi Li</strong></p>
   </div>
   <div class="ed-timeline__item">
     <span class="ed-timeline__dot"></span>
@@ -297,7 +298,8 @@ redirect_from:
       <h3 class="ed-timeline__org">UNC–Chapel Hill</h3>
       <span class="ed-timeline__date">Mar 2024 – Sep 2024</span>
     </div>
-    <p class="ed-timeline__detail"><em>Remote Research Intern</em> · Supervisor: <strong>Prof. Huaxiu Yao</strong></p>
+    <p class="ed-timeline__detail"><em>Remote Research Intern</em></p>
+    <p class="ed-timeline__sup">Supervisor: <strong>Prof. Huaxiu Yao</strong></p>
   </div>
   <div class="ed-timeline__item">
     <span class="ed-timeline__dot"></span>
@@ -305,7 +307,8 @@ redirect_from:
       <h3 class="ed-timeline__org">West China Hospital – Big Data Center</h3>
       <span class="ed-timeline__date">Feb 2023 – Aug 2024</span>
     </div>
-    <p class="ed-timeline__detail"><em>Research Assistant</em> · Supervisors: <strong>Prof. Kang Li</strong>, <strong>Prof. Qicheng Lao</strong></p>
+    <p class="ed-timeline__detail"><em>Research Assistant</em></p>
+    <p class="ed-timeline__sup">Supervisors: <strong>Prof. Kang Li</strong>, <strong>Prof. Qicheng Lao</strong></p>
   </div>
   </div>
 </section>
