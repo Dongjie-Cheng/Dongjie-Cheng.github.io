@@ -1414,36 +1414,6 @@ h1::before,
   color: var(--ed-ink-2);
 }
 
-.ed-piano-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  margin-left: 0.5rem;
-  padding: 0.12rem 0.52rem;
-  border-radius: 999px;
-  border: 1px solid var(--ed-rule-strong);
-  background: var(--ed-surface);
-  font-family: var(--ed-font-mono);
-  font-size: 0.67rem;
-  color: var(--ed-ink-3);
-  cursor: pointer;
-  vertical-align: middle;
-  transition: all 0.2s ease;
-}
-
-.ed-piano-btn:hover {
-  border-color: var(--ed-accent-border);
-  color: var(--ed-accent);
-  background: var(--ed-accent-soft);
-}
-
-.ed-piano-btn.is-playing {
-  border-color: var(--ed-accent);
-  color: var(--ed-accent);
-  background: var(--ed-accent-soft);
-  transform: scale(1.03);
-}
-
 .ed-bvb-tag {
   display: inline-flex;
   align-items: center;

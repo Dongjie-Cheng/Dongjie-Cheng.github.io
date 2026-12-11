@@ -242,55 +242,6 @@
     onScroll();
   }
 
-  var pianoBtn = document.getElementById('ed-piano-btn');
-  if (pianoBtn) {
-    var chords = [
-      { name: 'Cmaj9', freqs: [261.63, 329.63, 392.00, 493.88, 587.33] },
-      { name: 'Fmaj7', freqs: [174.61, 261.63, 329.63, 440.00, 523.25] },
-      { name: 'Am9', freqs: [220.00, 261.63, 329.63, 392.00, 493.88] },
-      { name: 'G6', freqs: [196.00, 246.94, 329.63, 392.00, 440.00] }
-    ];
-    var chordIdx = 0;
-    var audioCtx = null;
-    var pianoTimer = null;
-    pianoBtn.addEventListener('click', function() {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var ch = chords[chordIdx % chords.length];
-      chordIdx += 1;
-      var now = audioCtx.currentTime;
-      ch.freqs.forEach(function(f, idx) {
-        var osc = audioCtx.createOscillator();
-        var over = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        var start = now + idx * 0.055;
-        osc.type = 'triangle';
-        over.type = 'sine';
-        osc.frequency.setValueAtTime(f, start);
-        over.frequency.setValueAtTime(f * 2, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.065, start + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.55);
-        osc.connect(gain);
-        over.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        over.start(start);
-        osc.stop(start + 1.6);
-        over.stop(start + 1.6);
-      });
-      pianoBtn.textContent = '\u266a ' + ch.name;
-      pianoBtn.classList.add('is-playing');
-      if (pianoTimer) clearTimeout(pianoTimer);
-      pianoTimer = setTimeout(function() {
-        pianoBtn.textContent = '\u266a Play chord';
-        pianoBtn.classList.remove('is-playing');
-      }, 1600);
-    });
-  }
-
   var reveals = document.querySelectorAll('.ed-reveal');
   if (reveals.length) {
     if ('IntersectionObserver' in window) {

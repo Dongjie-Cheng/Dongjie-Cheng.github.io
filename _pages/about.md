@@ -337,7 +337,7 @@ redirect_from:
   <div class="ed-interest-list">
   <div class="ed-interest-row">
     <span class="ed-interest-label">Piano</span>
-    <span class="ed-interest-val">Amateur Level 10, Shanghai Conservatory of Music <button type="button" class="ed-piano-btn" id="ed-piano-btn" title="Play a warm piano chord">♪ Play chord</button></span>
+    <span class="ed-interest-val">Amateur Level 10, Shanghai Conservatory of Music</span>
   </div>
   <div class="ed-interest-row">
     <span class="ed-interest-label">Sketch</span>
