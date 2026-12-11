@@ -1,0 +1,32 @@
+# Auto-updated daily by .github/workflows/update-citations.yml
+updated: "2026-12-12"
+since: "Jan 9, 2025"
+pageviews: 2265
+visits: 1275
+last_30_days: 192
+countries_count: 49
+top_countries:
+  - code: "US"
+    name: "United States"
+    visits: 386
+  - code: "HK"
+    name: "Hong Kong"
+    visits: 125
+  - code: "AU"
+    name: "Australia"
+    visits: 86
+  - code: "SG"
+    name: "Singapore"
+    visits: 84
+  - code: "GB"
+    name: "United Kingdom"
+    visits: 28
+  - code: "CA"
+    name: "Canada"
+    visits: 22
+  - code: "SE"
+    name: "Sweden"
+    visits: 19
+  - code: "AE"
+    name: "United Arab Emirates"
+    visits: 17

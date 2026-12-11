@@ -1,4 +1,4 @@
-name: Update Google Scholar Citations
+name: Update Citations and Visitor Map
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-citations:
+  update-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,14 +23,17 @@ jobs:
       - name: Fetch latest Google Scholar citations
         run: python scripts/update_citations.py
 
+      - name: Fetch latest MapMyVisitors history
+        run: python scripts/update_visitors.py
+
       - name: Commit and push if updated
         run: |
-          if [ -n "$(git status --porcelain _data/citations.yml files/citations.json)" ]; then
+          if [ -n "$(git status --porcelain _data/citations.yml files/citations.json _data/visitors.yml files/visitors.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add _data/citations.yml files/citations.json
-            git commit -m "chore: update Google Scholar citations"
+            git add _data/citations.yml files/citations.json _data/visitors.yml files/visitors.json
+            git commit -m "chore: update Google Scholar citations and visitor map"
             git push
           else
-            echo "No citation changes to commit."
+            echo "No stat changes to commit."
           fi

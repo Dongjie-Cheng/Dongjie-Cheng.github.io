@@ -40,6 +40,91 @@
       });
     });
   }
+
+  var vmap = document.getElementById('ed-vmap');
+  if (vmap) {
+    var stage = vmap.querySelector('.ed-vmap-stage');
+    var pinsG = document.getElementById('ed-vmap-pins');
+    var tip = document.getElementById('ed-vmap-tip');
+
+    function showTip(evt, text) {
+      if (!tip || !stage) return;
+      var rect = stage.getBoundingClientRect();
+      tip.textContent = text;
+      tip.style.left = (evt.clientX - rect.left) + 'px';
+      tip.style.top = (evt.clientY - rect.top) + 'px';
+      tip.classList.add('is-show');
+    }
+
+    function hideTip() {
+      if (tip) tip.classList.remove('is-show');
+    }
+
+    fetch('/files/visitors.json')
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data) return;
+
+        var pvEl = vmap.querySelector('[data-vmap-pv]');
+        var visEl = vmap.querySelector('[data-vmap-vis]');
+        var cntEl = vmap.querySelector('[data-vmap-cnt]');
+        if (pvEl && data.pageviews) pvEl.textContent = Number(data.pageviews).toLocaleString();
+        if (visEl && data.visits) visEl.textContent = Number(data.visits).toLocaleString();
+        if (cntEl && data.countries_count) cntEl.textContent = String(data.countries_count);
+
+        var cMap = {};
+        (data.countries || []).forEach(function(c) {
+          cMap[c.code] = c;
+        });
+
+        vmap.querySelectorAll('.ed-map-country').forEach(function(path) {
+          var iso = path.getAttribute('data-iso');
+          var info = iso ? cMap[iso] : null;
+          if (!info) return;
+          var n = info.visits;
+          var lvl = n >= 100 ? '4' : (n >= 25 ? '3' : (n >= 8 ? '2' : '1'));
+          path.setAttribute('data-level', lvl);
+          path.setAttribute('data-visits', String(n));
+          path.addEventListener('mousemove', function(e) {
+            showTip(e, info.name + ' · ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
+          });
+          path.addEventListener('mouseleave', hideTip);
+        });
+
+        if (pinsG && data.points) {
+          var svgNS = 'http://www.w3.org/2000/svg';
+          data.points.forEach(function(pt) {
+            var lat = Math.max(-58, Math.min(84, Number(pt.lat)));
+            var lon = Number(pt.lon);
+            var cx = ((lon + 180) / 360 * 960).toFixed(1);
+            var cy = ((84 - lat) / 142 * 430).toFixed(1);
+            var n = Number(pt.visits) || 1;
+            var r = n >= 80 ? 5.2 : (n >= 25 ? 4.1 : (n >= 8 ? 3.2 : 2.3));
+
+            if (n >= 15) {
+              var halo = document.createElementNS(svgNS, 'circle');
+              halo.setAttribute('cx', cx);
+              halo.setAttribute('cy', cy);
+              halo.setAttribute('r', (r + 4.2).toFixed(1));
+              halo.setAttribute('class', 'ed-vmap-pin-halo');
+              pinsG.appendChild(halo);
+            }
+
+            var dot = document.createElementNS(svgNS, 'circle');
+            dot.setAttribute('cx', cx);
+            dot.setAttribute('cy', cy);
+            dot.setAttribute('r', r.toFixed(1));
+            dot.setAttribute('class', 'ed-vmap-pin');
+            dot.addEventListener('mousemove', function(e) {
+              showTip(e, pt.label + ' · ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
+            });
+            dot.addEventListener('mouseleave', hideTip);
+            pinsG.appendChild(dot);
+          });
+        }
+      })
+      .catch(function() {});
+  }
 })();
 </script>
 

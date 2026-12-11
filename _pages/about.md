@@ -276,8 +276,6 @@ redirect_from:
   <div class="ed-sec-header">
     <h2 class="ed-sec-title">Visitor Map</h2>
   </div>
-  <div class="ed-visitor-box">
-    <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=81TKUuZMt5oWrqheY_Uplk58eupAytSZp3e90mqEaKA&cl=ffffff&w=a"></script>
-  </div>
+  {% include visitor-map.html %}
 </section>
 </div>
