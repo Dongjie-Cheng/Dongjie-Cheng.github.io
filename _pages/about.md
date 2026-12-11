@@ -147,7 +147,7 @@ redirect_from:
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/t2ibench.png" alt="T2i-Eval Scene Graph QA" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
-      <div class="ed-pub-venue-line"><span class="ed-preprint-tag">arXiv 2024</span><span class="ed-plaque-sub">T2i-Eval Benchmark</span></div>
+      <div class="ed-pub-venue-line"><span class="ed-preprint-tag">arXiv 2024</span></div>
       <h3 class="ed-pub-title">Evaluating Hallucination in Text-to-Image Diffusion Models with Scene-Graph based Question-Answering Agent</h3>
       <p class="ed-pub-desc">Scene-Graph (GroundingDINO + BLIP VQA) and Graph QA evaluation across 12,000 human-annotated images from 1,000 prompts, surpassing T2ICompBench human correlation.</p>
       <div class="ed-pub-links">
