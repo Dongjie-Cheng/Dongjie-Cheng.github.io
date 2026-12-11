@@ -2,16 +2,23 @@
 (function() {
   var menuBtn = document.getElementById('ed-menu-toggle');
   var navLinks = document.getElementById('ed-nav-links');
+  function closeMenu() {
+    if (!menuBtn || !navLinks) return;
+    navLinks.classList.remove('is-open');
+    menuBtn.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', function() {
       var open = navLinks.classList.toggle('is-open');
+      menuBtn.classList.toggle('is-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     navLinks.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        navLinks.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
@@ -81,6 +88,7 @@
   var filterBtns = document.querySelectorAll('#ed-pub-filters .ed-filter-btn');
   var colLeft = document.getElementById('ed-pub-col-left');
   var colRight = document.getElementById('ed-pub-col-right');
+  var pubColophon = document.getElementById('ed-pub-colophon');
   if (filterBtns.length && colLeft && colRight) {
     var allCards = Array.prototype.slice.call(document.querySelectorAll('.ed-pub-row')).sort(function(a, b) {
       return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
@@ -95,26 +103,31 @@
         if (cat === 'all') {
           allCards.forEach(function(card) {
             card.classList.remove('is-hidden');
-            card.classList.add('is-in');
             if (card.getAttribute('data-default-col') === 'left') {
               colLeft.appendChild(card);
             } else {
               colRight.appendChild(card);
             }
           });
+          if (pubColophon) {
+            pubColophon.classList.remove('is-hidden');
+            colRight.appendChild(pubColophon);
+          }
         } else {
           var matched = allCards.filter(function(c) {
             return c.getAttribute('data-cat') === cat;
           });
           matched.forEach(function(card, idx) {
             card.classList.remove('is-hidden');
-            card.classList.add('is-in');
             if (idx % 2 === 0) {
               colLeft.appendChild(card);
             } else {
               colRight.appendChild(card);
             }
           });
+          if (pubColophon) {
+            pubColophon.classList.add('is-hidden');
+          }
         }
       });
     });
@@ -212,21 +225,66 @@
     });
   }
 
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.ed-reveal'));
+  function revealVisible() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    reveals.forEach(function(el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top <= vh + 100 && r.bottom >= -100) {
+        el.classList.add('is-in');
+      }
+    });
+  }
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '90px 0px 90px 0px' });
+      reveals.forEach(function(el) { io.observe(el); });
+    } else {
+      reveals.forEach(function(el) { el.classList.add('is-in'); });
+    }
+    revealVisible();
+    setTimeout(revealVisible, 600);
+    window.addEventListener('hashchange', function() {
+      setTimeout(revealVisible, 60);
+    });
+  }
+
+  var masthead = document.getElementById('ed-masthead');
   var progBar = document.getElementById('ed-prog-bar');
   var sections = Array.prototype.slice.call(document.querySelectorAll('.ed-main > section[id]'));
   var tocLinks = document.querySelectorAll('#ed-toc-nav a');
   var topLinks = document.querySelectorAll('#ed-nav-links a');
-  if (progBar || sections.length) {
+  if (progBar || sections.length || masthead) {
     function onScroll() {
       var scrollTop = window.scrollY || window.pageYOffset || 0;
-      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var vh = window.innerHeight || 0;
+      var scrollH = document.documentElement.scrollHeight;
+      var docH = scrollH - vh;
+      if (masthead) {
+        masthead.classList.toggle('is-scrolled', scrollTop > 12);
+      }
       if (progBar) {
         progBar.style.width = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) + '%' : '0%';
       }
+      revealVisible();
       if (sections.length) {
         var cur = sections[0].id;
-        for (var i = 0; i < sections.length; i++) {
-          if (sections[i].getBoundingClientRect().top <= 160) cur = sections[i].id;
+        if (scrollTop + vh >= scrollH - 32) {
+          cur = sections[sections.length - 1].id;
+        } else {
+          for (var i = 0; i < sections.length; i++) {
+            if (sections[i].getBoundingClientRect().top <= 145) {
+              cur = sections[i].id;
+            }
+          }
         }
         tocLinks.forEach(function(a) {
           a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur);
@@ -241,23 +299,6 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  }
-
-  var reveals = document.querySelectorAll('.ed-reveal');
-  if (reveals.length) {
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function(entries) {
-        entries.forEach(function(en) {
-          if (en.isIntersecting) {
-            en.target.classList.add('is-in');
-            io.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
-      reveals.forEach(function(el) { io.observe(el); });
-    } else {
-      reveals.forEach(function(el) { el.classList.add('is-in'); });
-    }
   }
 
   var vmap = document.getElementById('ed-vmap');

@@ -70,7 +70,7 @@ redirect_from:
   </div>
   <div class="ed-pub-list">
   <div class="ed-pub-col" id="ed-pub-col-left">
-  <article class="ed-pub-row ed-reveal" data-cat="omni" data-order="1" data-default-col="left">
+  <article class="ed-pub-row" data-cat="omni" data-order="1" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/coworld-reasoner.png" alt="CoWorld Reasoner Framework" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -95,7 +95,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row ed-reveal" data-cat="omni" data-order="3" data-default-col="left">
+  <article class="ed-pub-row" data-cat="omni" data-order="3" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/omni-r1.png" alt="Omni-R1 Framework" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -119,7 +119,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row ed-reveal" data-cat="omni" data-order="4" data-default-col="left">
+  <article class="ed-pub-row" data-cat="omni" data-order="4" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/csr.png" alt="CSR Architecture" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -143,7 +143,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row ed-reveal" data-cat="eval" data-order="7" data-default-col="left">
+  <article class="ed-pub-row" data-cat="eval" data-order="6" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/t2ibench.png" alt="T2i-Eval Scene Graph QA" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -168,7 +168,7 @@ redirect_from:
   </article>
   </div>
   <div class="ed-pub-col" id="ed-pub-col-right">
-  <article class="ed-pub-row ed-reveal" data-cat="omni" data-order="2" data-default-col="right">
+  <article class="ed-pub-row" data-cat="omni" data-order="2" data-default-col="right">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/ar-omni.png" alt="AR-Omni Architecture" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -193,7 +193,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row ed-reveal" data-cat="medical" data-order="5" data-default-col="right">
+  <article class="ed-pub-row" data-cat="medical" data-order="5" data-default-col="right">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/tvsam.jpg" alt="TV-SAM Overview" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -217,7 +217,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row ed-reveal" data-cat="medical" data-order="6" data-default-col="right">
+  <article class="ed-pub-row" data-cat="medical" data-order="7" data-default-col="right">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/sam-medical.png" alt="SAM on Medical Images Radar Chart" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -240,6 +240,9 @@ redirect_from:
     </div>
   </div>
   </article>
+  <aside class="ed-pub-colophon" id="ed-pub-colophon">
+    <p class="ed-pub-colophon__text">Full archive on <a href="https://scholar.google.com/citations?hl=en&amp;user=s6x7gQcAAAAJ" target="_blank" rel="noopener noreferrer" class="ed-accent-link">Google Scholar ↗</a>. Always happy to discuss or collaborate on multimodal agents, world models, and unified generation.</p>
+  </aside>
   </div>
   </div>
 </section>
@@ -259,7 +262,7 @@ redirect_from:
         <div class="ed-edu-degree"><em>Ph.D. in Computing</em></div>
       </div>
     </div>
-    <span class="ed-edu-year ed-edu-year--current">2025 — Present</span>
+    <span class="ed-edu-year ed-edu-year--current">2025 – Present</span>
   </div>
   <div class="ed-edu-row">
     <div class="ed-edu-main">
@@ -269,7 +272,7 @@ redirect_from:
         <div class="ed-edu-degree"><em>B.Eng. in Artificial Intelligence</em> · Compulsory GPA <strong>3.9/4.0</strong> (91.51/100)</div>
       </div>
     </div>
-    <span class="ed-edu-year">2021 — 2025</span>
+    <span class="ed-edu-year">2021 – 2025</span>
   </div>
   </div>
 </section>
@@ -345,7 +348,7 @@ redirect_from:
   </div>
   <div class="ed-interest-row">
     <span class="ed-interest-label">Sports</span>
-    <span class="ed-interest-val"><span class="ed-bvb-tag" title="Heja BVB! Echte Liebe.">Football · BVB<img src="/images/bvb.png" alt="BVB" class="ed-bvb-icon"></span> &nbsp;·&nbsp; Hiking</span>
+    <span class="ed-interest-val">Football · <span class="ed-bvb-tag" title="Heja BVB! Echte Liebe.">BVB<img src="/images/bvb.png" alt="BVB" class="ed-bvb-icon"></span> · Hiking</span>
   </div>
   <div class="ed-interest-row">
     <span class="ed-interest-label">Games</span>
