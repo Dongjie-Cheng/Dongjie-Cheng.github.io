@@ -12,17 +12,22 @@ layout: compress
   </head>
 
   <body>
+    <div class="ed-atmosphere" aria-hidden="true"></div>
+    <div class="ed-grain" aria-hidden="true"></div>
+    <div class="ed-progress" aria-hidden="true"><div class="ed-progress__bar" id="ed-prog-bar"></div></div>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <div class="ed-content-layer">
+      {% include browser-upgrade.html %}
+      {% include masthead.html %}
 
-    {{ content }}
+      {{ content }}
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+      <div class="page__footer">
+        <footer>
+          {% include footer/custom.html %}
+          {% include footer.html %}
+        </footer>
+      </div>
     </div>
 
     {% include scripts.html %}

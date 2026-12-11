@@ -2,7 +2,13 @@
 
 <header class="ed-masthead">
   <div class="ed-masthead__inner">
-    <a class="ed-brand" href="{{ base_path }}/">{{ site.title }}</a>
+    <div class="ed-brand-wrap">
+      <button type="button" class="ed-cat-btn" id="ed-cat-easter" title="Boop the cat!" aria-label="Cat easter egg">
+        <img src="{{ base_path }}/images/cat-icon.png" alt="Cat icon" class="ed-brand-icon">
+      </button>
+      <a class="ed-brand" href="{{ base_path }}/">{{ site.title }}</a>
+      <span class="ed-cat-bubble" id="ed-cat-bubble" role="status" aria-live="polite"></span>
+    </div>
 
     <nav class="ed-nav" aria-label="Primary navigation">
       <div class="ed-nav__links" id="ed-nav-links">
