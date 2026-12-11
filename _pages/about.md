@@ -252,12 +252,23 @@ redirect_from:
   <div class="ed-sec-header">
     <h2 class="ed-sec-title">Interests</h2>
   </div>
-  <p class="ed-interests">
-    <strong>Piano</strong> (Amateur Level 10, Shanghai Conservatory of Music) ·
-    <strong>Sketch &amp; Quick Sketch</strong> (Amateur Level 4 &amp; 6) ·
-    <strong>Hiking</strong> ·
-    <strong>Football (BVB)</strong><img src="/images/bvb.png" alt="BVB" class="ed-bvb-icon"> ·
-    <strong>Games</strong> (CS2, Valorant, Rainbow Six)
-  </p>
+  <div class="ed-interest-list">
+  <div class="ed-interest-row">
+    <span class="ed-interest-label">Piano</span>
+    <span class="ed-interest-val">Amateur Level 10, Shanghai Conservatory of Music</span>
+  </div>
+  <div class="ed-interest-row">
+    <span class="ed-interest-label">Sketch</span>
+    <span class="ed-interest-val">Sketch &amp; Quick Sketch (Amateur Level 4 &amp; 6)</span>
+  </div>
+  <div class="ed-interest-row">
+    <span class="ed-interest-label">Sports</span>
+    <span class="ed-interest-val">Football · BVB<img src="/images/bvb.png" alt="BVB" class="ed-bvb-icon"> &nbsp;·&nbsp; Hiking</span>
+  </div>
+  <div class="ed-interest-row">
+    <span class="ed-interest-label">Games</span>
+    <span class="ed-interest-val">CS2, Valorant, Rainbow Six</span>
+  </div>
+  </div>
 </section>
 </div>

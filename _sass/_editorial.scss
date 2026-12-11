@@ -902,19 +902,44 @@ html[data-theme="dark"] .ed-crest-polyu {
   font-variant-numeric: tabular-nums;
 }
 
-/* Interests Prose
+/* Interests Structured List
    ========================================================================== */
 
-.ed-interests {
-  margin: 0 !important;
-  font-size: 0.93rem !important;
-  line-height: 1.75 !important;
-  color: var(--ed-ink-2);
+.ed-interest-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.ed-interests strong {
-  color: var(--ed-ink);
+.ed-interest-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 0.25rem 1.15rem;
+  align-items: baseline;
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-interest-row:first-child {
+  padding-top: 0;
+}
+
+.ed-interest-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ed-interest-label {
+  font-family: var(--ed-font-ui);
+  font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ed-ink-3);
+}
+
+.ed-interest-val {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ed-ink-2);
 }
 
 .ed-bvb-icon {
@@ -923,7 +948,7 @@ html[data-theme="dark"] .ed-crest-polyu {
   object-fit: contain;
   vertical-align: -2px;
   display: inline-block;
-  margin-left: 3px;
+  margin-left: 4px;
 }
 
 /* Minimal Editorial Footer & Discreet Visitor Map
