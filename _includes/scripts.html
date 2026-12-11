@@ -1,30 +1,7 @@
 <script>
 (function() {
-  var html = document.documentElement;
-  var themeBtn = document.getElementById('ed-theme-toggle');
   var menuBtn = document.getElementById('ed-menu-toggle');
   var navLinks = document.getElementById('ed-nav-links');
-
-  function syncThemeBtn() {
-    if (!themeBtn) return;
-    var isDark = html.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = isDark ? 'Light' : 'Dark';
-    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-  }
-
-  if (themeBtn) {
-    syncThemeBtn();
-    themeBtn.addEventListener('click', function() {
-      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if (next === 'dark') {
-        html.setAttribute('data-theme', 'dark');
-      } else {
-        html.removeAttribute('data-theme');
-      }
-      try { localStorage.setItem('ed-theme', next); } catch (e) {}
-      syncThemeBtn();
-    });
-  }
 
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', function() {

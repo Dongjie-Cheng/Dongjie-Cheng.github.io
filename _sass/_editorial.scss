@@ -24,23 +24,6 @@
   --ed-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-html[data-theme="dark"] {
-  --ed-bg: #141210;
-  --ed-bg-subtle: #1e1b18;
-  --ed-bg-hover: rgba(245, 240, 232, 0.036);
-  --ed-ink: #f3efe8;
-  --ed-ink-2: #dcd6cd;
-  --ed-ink-3: #b0a89e;
-  --ed-rule: rgba(243, 239, 232, 0.11);
-  --ed-rule-strong: rgba(243, 239, 232, 0.25);
-  --ed-accent: #e07b86;
-  --ed-accent-soft: rgba(224, 123, 134, 0.16);
-  --ed-accent-line: rgba(224, 123, 134, 0.45);
-  --ed-nav-bg: rgba(20, 18, 16, 0.88);
-  --ed-img-frame: rgba(243, 239, 232, 0.13);
-  --ed-img-bg: #faf8f4;
-}
-
 /* Base Reset & Smooth Theme Transition
    ========================================================================== */
 
@@ -170,27 +153,6 @@ h1::before,
 .ed-nav__link--accent:hover {
   color: var(--ed-accent) !important;
   border-bottom-color: var(--ed-accent);
-}
-
-.ed-theme-btn {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--ed-font-ui);
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ed-ink-3);
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid transparent;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
-
-.ed-theme-btn:hover {
-  color: var(--ed-ink);
 }
 
 .ed-menu-btn {
@@ -749,16 +711,6 @@ h1::before,
 
 .ed-crest-polyu {
   mix-blend-mode: multiply;
-}
-
-html[data-theme="dark"] .ed-crest-wrap--polyu {
-  background: #faf8f4;
-  border-radius: 4px;
-  padding: 3px 5px;
-}
-
-html[data-theme="dark"] .ed-crest-polyu {
-  mix-blend-mode: normal;
 }
 
 .ed-edu-school {
