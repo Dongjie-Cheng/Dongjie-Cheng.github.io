@@ -1286,6 +1286,18 @@ h1::before,
   font-weight: 600;
 }
 
+.ed-edu-gpa {
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--ed-ink-3);
+  margin-top: 0.12rem;
+}
+
+.ed-edu-gpa strong {
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
 .ed-edu-year {
   font-family: var(--ed-font-mono);
   font-size: 0.76rem;

@@ -269,7 +269,8 @@ redirect_from:
       <div class="ed-crest-wrap"><img src="/images/scu.png" alt="Sichuan University"></div>
       <div>
         <div class="ed-edu-school">Sichuan University</div>
-        <div class="ed-edu-degree"><em>B.Eng. in Artificial Intelligence</em> · Compulsory GPA <strong>3.9/4.0</strong> (91.51/100)</div>
+        <div class="ed-edu-degree"><em>B.Eng. in Artificial Intelligence</em></div>
+        <div class="ed-edu-gpa">Compulsory GPA <strong>3.9/4.0</strong> (91.51/100)</div>
       </div>
     </div>
     <span class="ed-edu-year">2021 – 2025</span>
