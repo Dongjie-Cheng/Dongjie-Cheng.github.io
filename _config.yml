@@ -11,8 +11,8 @@ locale                   : "en-US"
 title                    : "Dongjie Cheng"
 title_separator          : "-"
 name                     : &name "Dongjie Cheng"
-description              : &description ""
-url                      : https://dongjie-cheng.github.io/ # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+description              : &description "Dongjie Cheng — PhD Student in Computing at The Hong Kong Polytechnic University (PolyU). Research in Multimodal Agent & Coding, Multimodal Large Language Models, and Unified Multimodal Models."
+url                      : "https://dongjie-cheng.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "Dongjie-Cheng/Dongjie-Cheng.github.io"
 
@@ -23,12 +23,13 @@ author:
   # Biographic information
   avatar           : "mypt3.png"
   name             : "Dongjie Cheng"
-  pronouns         : # example: "she/her"  
-  bio              : ""
+  pronouns         : # example: "she/her"
+  bio              : "PhD Student @ PolyU"
+  department       : "Dept. of Computing"
   location         : "Kowloon, Hong Kong"
   employer         : "PolyU"
   uri              : # URL
-  email            : "chengdongjiedev@outlook.com" 
+  email            : "chengdongjiedev@outlook.com"
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
@@ -42,7 +43,7 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "Dongjie-Cheng"
+  github           : # Username
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -167,6 +168,7 @@ exclude:
   - log
   - node_modules
   - package.json
+  - scripts
   - tmp
   - vendor
 keep_files:

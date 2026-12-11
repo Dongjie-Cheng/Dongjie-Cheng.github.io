@@ -1,4 +1,71 @@
-<script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script>
+  (function() {
+    var html = document.documentElement;
+    var themeBtn = document.getElementById('ed-theme-toggle');
+    var menuBtn = document.getElementById('ed-menu-toggle');
+    var navLinks = document.getElementById('ed-nav-links');
+
+    function syncThemeBtn() {
+      if (!themeBtn) return;
+      var isDark = html.getAttribute('data-theme') === 'dark';
+      themeBtn.textContent = isDark ? 'Light' : 'Dark';
+      themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    if (themeBtn) {
+      syncThemeBtn();
+      themeBtn.addEventListener('click', function() {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (next === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+        } else {
+          html.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('ed-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+    }
+
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', function() {
+        var open = navLinks.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          navLinks.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Lightbox zoom for publication figures
+    var figs = document.querySelectorAll('.ed-pub-figure img');
+    if (figs.length) {
+      var lb = document.createElement('div');
+      lb.className = 'ed-lightbox';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-label', 'Enlarged publication figure');
+      var lbImg = document.createElement('img');
+      lb.appendChild(lbImg);
+      document.body.appendChild(lb);
+
+      function closeLb() { lb.classList.remove('is-open'); }
+      lb.addEventListener('click', closeLb);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLb();
+      });
+
+      figs.forEach(function(img) {
+        img.parentElement.addEventListener('click', function() {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('is-open');
+        });
+      });
+    }
+  })();
+</script>
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

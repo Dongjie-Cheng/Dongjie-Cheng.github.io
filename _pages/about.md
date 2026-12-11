@@ -1,121 +1,263 @@
 ---
 permalink: /
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
 
-* I’m **Dongjie Cheng**, a PhD student in the Department of Computing at **The Hong Kong Polytechnic University (PolyU)**, advised by [**Prof. Wenjie Li**](https://www4.comp.polyu.edu.hk/~cswjli/) and [**Prof. Yongqi Li**](https://liyongqi67.github.io/). I received my **B.Eng.** in **Artificial Intelligence** from **Sichuan University**.
-* My research interests lie in the **Multimodal Large Language Models** and **Unified Multimodal Models**. I also always maintain an open mind and am willing to learn new things. You can find my main research interests on <a href='https://scholar.google.com/citations?user=s6x7gQcAAAAJ'><img src="https://img.shields.io/badge/Citations-426-blue.svg?logo=google-scholar"></a>
+<div class="ed-main">
+<section id="about" class="ed-section ed-bio">
+  <p>I’m <strong>Dongjie Cheng</strong>, a PhD student in the Department of Computing at <strong>The Hong Kong Polytechnic University (PolyU)</strong>, advised by <a href="https://www4.comp.polyu.edu.hk/~cswjli/" target="_blank" rel="noopener noreferrer" class="ed-accent-link">Prof. Wenjie Li</a> and <a href="https://liyongqi67.github.io/" target="_blank" rel="noopener noreferrer" class="ed-accent-link">Prof. Yongqi Li</a>. I received my B.Eng. in Artificial Intelligence from <strong>Sichuan University</strong>.</p>
+  <p>My research interests lie in <em>Multimodal Agent &amp; Coding</em>, <em>Multimodal Large Language Models</em>, and <em>Unified Multimodal Models</em>. I always maintain an open mind and am willing to learn new things.</p>
+</section>
 
-# 🔥 News
-- *2025.03*: &nbsp;🎉🎉 I'll be joining ***PolyU*** as a PhD student in Fall 2025—see you in 🇭🇰!
-- *2024.10*: &nbsp;🎉🎉 Thanks to all collaborators and mentors, my Google Scholar citations have now reached 100.
-- *2024.09*: &nbsp;🎉🎉 [***CSR***](https://arxiv.org/pdf/2405.14622) was accepted by **NeurIPS 2024**
-- *2024.08*: &nbsp;🎉🎉 [***TV-SAM***](https://arxiv.org/pdf/2402.15759) was accepted by **Big Data Mining and Analytics** (JCR Q1, 中科院1区, IF=7.7)
-- *2024.07*: &nbsp;🎉🎉 [The short version of ***CSR***](https://openreview.net/forum?id=B7sj10tXbL) was presented in  **ICML 2024 FM-Wild Workshop**
+<section id="news" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">News</h2>
+  </div>
+  <div class="ed-news-list">
+  <div class="ed-news-row">
+    <span class="ed-news-date ed-news-date--latest">2026.11</span>
+    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.17761" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>AR-Omni</em></a> was accepted by <strong>AAAI 2027</strong>.</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2026.04</span>
+    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.09536" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>Omni-R1</em></a> was accepted by <strong>ACL 2026 Findings</strong>.</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2025.03</span>
+    <p class="ed-news-text">I’ll be joining <strong>PolyU</strong> as a PhD student in Fall 2025 — see you in Hong Kong.</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2024.10</span>
+    <p class="ed-news-text">Thanks to all collaborators and mentors, my Google Scholar citations have reached <strong>100</strong>.</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2024.09</span>
+    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2405.14622" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>CSR</em></a> was accepted by <strong>NeurIPS 2024</strong>.</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2024.08</span>
+    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2402.15759" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>TV-SAM</em></a> was accepted by <strong>Big Data Mining and Analytics</strong> (中科院1区TOP).</p>
+  </div>
+  <div class="ed-news-row">
+    <span class="ed-news-date">2024.07</span>
+    <p class="ed-news-text"><a href="https://openreview.net/forum?id=B7sj10tXbL" target="_blank" rel="noopener noreferrer" class="ed-u-link">The short version of <em>CSR</em></a> was presented in <strong>ICML 2024 FM-Wild Workshop</strong>.</p>
+  </div>
+  </div>
+</section>
 
-# 📝 Research Publication
+<section id="publications" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">Selected Publications</h2>
+  </div>
+  <div class="ed-pub-list">
+  <div class="ed-pub-col">
+  <article class="ed-pub-row" data-order="1">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/coworld-reasoner.png" alt="CoWorld Reasoner Framework" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue ed-pub-venue--muted">arXiv 2026</div>
+      <h3 class="ed-pub-title">CoWorld Reasoner: Agentic Multimodal Reasoning with the Evolving Video World Model-Driven Harness</h3>
+      <p class="ed-pub-desc">Agentic spatiotemporal reasoning framework pairing VLMs with a Video World Model-driven harness (view change, interpolation, continuation, and intervention) that co-evolves tools, skills, and execution code from feedback.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/abs/2610.21910" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+        <a href="https://modalitydance.github.io/CoWorld-Reasoner/" target="_blank" rel="noopener noreferrer" class="ed-action-link">Project Page ↗</a>
+        <a href="https://github.com/ModalityDance/CoWorld-Reasoner" target="_blank" rel="noopener noreferrer" class="ed-action-link">Code ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
 
-- ***Calibrated self-rewarding vision language models***
-<p align="right"><em>Co-First Author, Accepted, NeurIPS-2024</em></p>
-<p align="right"><em>(The short version is presented in ICML 2024 FM-Wild Workshop)</em></p>
-<p align="right"><em><a href="https://arxiv.org/pdf/2405.14622">Arxiv, abs/2405.14622</a></em></p>
+  <article class="ed-pub-row" data-order="3">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/omni-r1.png" alt="Omni-R1 Framework" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue">ACL 2026 Findings</div>
+      <h3 class="ed-pub-title">Omni-R1: Towards the Unified Generative Paradigm for Multimodal Reasoning</h3>
+      <p class="ed-pub-desc">Unifies diverse multimodal reasoning skills by generating intermediate visual rationales through two-stage perception-aligned SFT (PeSFT) and RL (PeRPO), alongside Omni-R1-Zero bootstrapped from text-only reasoning data.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/abs/2601.09536" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+        <a href="https://github.com/ModalityDance/Omni-R1" target="_blank" rel="noopener noreferrer" class="ed-action-link">Code ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
 
-- ***TV-SAM: Increasing Zero-Shot Segmentation Performance on Multimodal Medical Images Using GPT-4 Generated Descriptive Prompts Without Human Annotation***
-<p align="right"><em>Co-First Author, Accepted, Big Data Mining and Analytics (JCR Q1, 中科院1区TOP, IF=7.7)</em></p>
-<p align="right"><em><a href="https://arxiv.org/pdf/2402.15759">ArXiv, abs/2402.15759</a></em></p>
+  <article class="ed-pub-row" data-order="4">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/csr.png" alt="CSR Architecture" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue">NeurIPS 2024</div>
+      <h3 class="ed-pub-title">Calibrated Self-Rewarding Vision Language Models</h3>
+      <p class="ed-pub-desc">Step-wise self-rewarding with visual constraints for LVLM alignment, achieving 7.62% improvement across ten benchmarks; led CSR implementation, optimization, DPO and SFT training.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/pdf/2405.14622" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+        <a href="/CSR.html" target="_blank" rel="noopener noreferrer" class="ed-action-link">Project Page ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
 
-- ***SAM on Medical Images: A Comprehensive Study on Three Prompt Modes***
-<p align="right"><em>Co-First Author, Cited by: 540</em></p>
-<p align="right"><em><a href="https://arxiv.org/pdf/2305.00035">ArXiv, abs/2305.00035</a></em></p>
+  <article class="ed-pub-row" data-order="7">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/t2ibench.png" alt="T2i-Eval Scene Graph QA" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue ed-pub-venue--muted">arXiv 2024 <span class="ed-pub-venue-sub">· T2i-Eval Benchmark</span></div>
+      <h3 class="ed-pub-title">Evaluating Hallucination in Text-to-Image Diffusion Models with Scene-Graph based Question-Answering Agent</h3>
+      <p class="ed-pub-desc">Scene-Graph (GroundingDINO + BLIP VQA) and Graph QA evaluation across 12,000 human-annotated images from 1,000 prompts, surpassing T2ICompBench human correlation.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/pdf/2412.05722" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
+  </div>
 
-- ***Evaluating Hallucination in Text-to-Image Diffusion Models with Scene-Graph based Question-Answering Agent***
-<p align="right"><em>Co-First Author</em></p>
-<p align="right"><em><a href="https://arxiv.org/pdf/2412.05722">ArXiv, abs/2412.05722</a></em></p>
+  <div class="ed-pub-col">
+  <article class="ed-pub-row" data-order="2">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/ar-omni.png" alt="AR-Omni Architecture" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue">AAAI 2027</div>
+      <h3 class="ed-pub-title">AR-Omni: A Unified Autoregressive Model for Any-to-Any Generation</h3>
+      <p class="ed-pub-desc">Unified autoregressive model for text, image, and speech understanding &amp; generation via a single decoder and shared discrete token stream—trained with weighted NTP, perceptual loss, and swin-norm without external generative decoders.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/abs/2601.17761" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+        <a href="https://modalitydance.github.io/AR-Omni/" target="_blank" rel="noopener noreferrer" class="ed-action-link">Project Page ↗</a>
+        <a href="https://github.com/ModalityDance/AR-Omni" target="_blank" rel="noopener noreferrer" class="ed-action-link">Code ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
 
+  <article class="ed-pub-row" data-order="5">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/tvsam.jpg" alt="TV-SAM Overview" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue">Big Data Mining and Analytics <span class="ed-pub-venue-sub">· 中科院1区TOP</span></div>
+      <h3 class="ed-pub-title">TV-SAM: Increasing Zero-Shot Segmentation Performance on Multimodal Medical Images Using GPT-4 Generated Descriptive Prompts Without Human Annotation</h3>
+      <p class="ed-pub-desc">LLM-generated descriptive prompts paired with detection bounding boxes for zero-shot multimodal medical segmentation, outperforming Grounded-SAM across clinical benchmarks.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/pdf/2402.15759" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+        <a href="https://github.com/JZK00/TV-SAM" target="_blank" rel="noopener noreferrer" class="ed-action-link">Code ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
 
-# 📖 Education
-* Ph.D. in Computing, 2025-Now, The Hong Kong Polytechnic University (PolyU) <img src="../images/polyu.jpg" width="10%" height="10%" alt="poly校徽" align="right">
+  <article class="ed-pub-row" data-order="6">
+  <div class="ed-pub-grid">
+    <div class="ed-pub-figure"><img src="/images/sam-medical.png" alt="SAM on Medical Images Radar Chart" loading="lazy"></div>
+    <div class="ed-pub-body">
+      <div class="ed-pub-venue ed-pub-venue--muted">arXiv 2023{% assign c = site.data.citations.papers["2305.00035"] %}{% if c and c > 0 %} <span class="ed-pub-venue-accent">· Cited by {{ c }}</span>{% endif %}</div>
+      <h3 class="ed-pub-title">SAM on Medical Images: A Comprehensive Study on Three Prompt Modes</h3>
+      <p class="ed-pub-desc">Comprehensive empirical evaluation of Segment Anything Model across multimodal medical datasets under three prompt paradigms.</p>
+      <div class="ed-pub-links">
+        <a href="https://arxiv.org/pdf/2305.00035" target="_blank" rel="noopener noreferrer" class="ed-action-link">arXiv ↗</a>
+      </div>
+    </div>
+  </div>
+  </article>
+  </div>
+  </div>
+</section>
 
-* B.S. in Artificial Intelligence, 2021-2025, **Sichuan University**, GPA (Compulsory): **3.9/4**, **91.51/100** <img src="../images/scu.png" width="5%" height="5%" alt="校徽" align="right">
+<section id="education" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">Education</h2>
+  </div>
+  <div class="ed-edu-list">
+  <div class="ed-edu-row">
+    <div class="ed-edu-main">
+      <div class="ed-crest-wrap ed-crest-wrap--polyu"><img src="/images/polyu.jpg" alt="PolyU" class="ed-crest-polyu"></div>
+      <div>
+        <div class="ed-edu-school">The Hong Kong Polytechnic University (PolyU)</div>
+        <div class="ed-edu-degree"><em>Ph.D. in Computing</em></div>
+      </div>
+    </div>
+    <span class="ed-edu-year ed-edu-year--current">2025 — Present</span>
+  </div>
+  <div class="ed-edu-row">
+    <div class="ed-edu-main">
+      <div class="ed-crest-wrap"><img src="/images/scu.png" alt="Sichuan University"></div>
+      <div>
+        <div class="ed-edu-school">Sichuan University</div>
+        <div class="ed-edu-degree"><em>B.Eng. in Artificial Intelligence</em> · Compulsory GPA <strong>3.9/4.0</strong> (91.51/100)</div>
+      </div>
+    </div>
+    <span class="ed-edu-year">2021 — 2025</span>
+  </div>
+  </div>
+</section>
 
-# 🎖 Honors & Awards
-* <div style="display: flex; justify-content: space-between; align-items: center;"><div>National Scholarship (1/48 that year)</div><div>2023.11</div></div>
+<section id="experience" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">Experience</h2>
+  </div>
+  <div class="ed-timeline">
+  <div class="ed-timeline__item">
+    <span class="ed-timeline__dot ed-timeline__dot--active"></span>
+    <div class="ed-timeline__top">
+      <h3 class="ed-timeline__org">The Hong Kong Polytechnic University (PolyU)</h3>
+      <span class="ed-timeline__date ed-timeline__date--active">Sep 2025 – Present</span>
+    </div>
+    <p class="ed-timeline__detail"><em>PhD Student</em> · Supervisors: <strong>Prof. Wenjie Li</strong>, <strong>Prof. Yongqi Li</strong></p>
+  </div>
+  <div class="ed-timeline__item">
+    <span class="ed-timeline__dot"></span>
+    <div class="ed-timeline__top">
+      <h3 class="ed-timeline__org">UNC–Chapel Hill</h3>
+      <span class="ed-timeline__date">Mar 2024 – Sep 2024</span>
+    </div>
+    <p class="ed-timeline__detail"><em>Remote Research Intern</em> · Supervisor: <strong>Prof. Huaxiu Yao</strong></p>
+  </div>
+  <div class="ed-timeline__item">
+    <span class="ed-timeline__dot"></span>
+    <div class="ed-timeline__top">
+      <h3 class="ed-timeline__org">West China Hospital – Big Data Center</h3>
+      <span class="ed-timeline__date">Feb 2023 – Aug 2024</span>
+    </div>
+    <p class="ed-timeline__detail"><em>Research Assistant</em> · Supervisors: <strong>Prof. Kang Li</strong>, <strong>Prof. Qicheng Lao</strong></p>
+  </div>
+  </div>
+</section>
 
-* <div style="display: flex; justify-content: space-between; align-items: center;"><div>National Third Prize, “China Software Cup - Finals”</div><div>2023.08</div></div>
+<section id="honors" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">Honors &amp; Awards</h2>
+  </div>
+  <div class="ed-ledger">
+  <div class="ed-ledger__row">
+    <span class="ed-ledger__title"><strong>National Scholarship</strong> <em>(1/48 that year)</em></span>
+    <span class="ed-ledger__date">2023.11</span>
+  </div>
+  <div class="ed-ledger__row">
+    <span class="ed-ledger__title">National Third Prize, “China Software Cup – Finals”</span>
+    <span class="ed-ledger__date">2023.08</span>
+  </div>
+  <div class="ed-ledger__row">
+    <span class="ed-ledger__title">Second Prize, “RoboMaster – North Region Competition”</span>
+    <span class="ed-ledger__date">2023.06</span>
+  </div>
+  <div class="ed-ledger__row">
+    <span class="ed-ledger__title">Second Prize, “National College Mathematics Competition”</span>
+    <span class="ed-ledger__date">2021.12</span>
+  </div>
+  </div>
+</section>
 
-* <div style="display: flex; justify-content: space-between; align-items: center;"><div>Second Prize, “RoboMaster - North Region Competition”</div><div>2023.06</div></div>
-
-* <div style="display: flex; justify-content: space-between; align-items: center;"><div>Second Prize, “National College Mathematics Competition”</div><div>2021.12</div></div>
-
-
-# 💻 Experience
-## PolyU
-* PhD student of **Prof.Wenjie Li** ’s Lab
-* September, 2025 - Present
-* Supervisor: **Prof.Wenjie Li**, **Prof.Yongqi Li**
-
-## WEST CHINA HOSPITAL – BIG DATA CENTER
-* Research Assitant of **Prof.Kang Li** ’s Lab
-* February, 2023 - August 2024
-* Supervisor: **Prof.Kang Li**, **Prof.Qicheng Lao**
-  
-## UNC-CHAPEL HILL
-* Remote Intern of **Prof.Huaxiu Yao** ’s Lab
-* March, 2024 - September, 2024
-* Supervisor: **Prof.Huaxiu Yao**
-
-# 🧩 Projects
-## 🎙 **VLM self-rewarding project**
-<div class='paper-box'><div class='paper-box-image'><img src='../images/csr.png' alt="sym" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-  
-  📝 ***[Calibrated Self-Rewarding Vision Language Models](https://arxiv.org/pdf/2405.14622)***
-  
-  🔗 [**Project**](https://dongjie-cheng.github.io/CSR.html)
-- Our work addresses misalignment challenges in LVLMs by proposing the Calibrated Self-Rewarding (CSR) approach, which enables the model to self-improve by iteratively generating candidate responses, evaluating the reward for each response, and curating preference data for fine-tuning. In the reward modeling, we employ a step-wise strategy and incorporate visual constraints into the self-rewarding process to place greater emphasis on visual input. Empirical results demonstrate that CSR enhances performance and reduces hallucinations across ten benchmarks and tasks, achieving substantial improvements over existing methods by 7.62%. Our empirical results are further supported by rigorous theoretical analysis, under mild assumptions, verifying the effectiveness of introducing visual constraints into the self-rewarding paradigm.
-- I was responsible for the specific implementation and optimization of the CSR method, as well as core tasks such as DPO training and SFT training for VLM.
+<section id="interests" class="ed-section">
+  <div class="ed-sec-header">
+    <h2 class="ed-sec-title">Interests</h2>
+  </div>
+  <p class="ed-interests">
+    <strong>Piano</strong> (Amateur Level 10, Shanghai Conservatory of Music) ·
+    <strong>Sketch &amp; Quick Sketch</strong> (Amateur Level 4 &amp; 6) ·
+    <strong>Hiking</strong> ·
+    <strong>Football (BVB)</strong><img src="/images/bvb.png" alt="BVB" class="ed-bvb-icon"> ·
+    <strong>Games</strong> (CS2, Valorant, Rainbow Six)
+  </p>
+</section>
 </div>
-</div>
-
-## 👨‍⚕️ **SAM project**
-
-<div class='paper-box'><div class='paper-box-image'><img src='../images/tvsam.jpg' alt="sym" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-  
-  📝 ***[SAM on Medical Images: A Comprehensive Study on Three Prompt Modes.](https://arxiv.org/pdf/2305.00035)***
-  
-  📝 ***[TV-SAM: Increasing Zero-Shot Segmentation Performance on Multimodal Medical Images Using GPT-4 Generated Descriptive Prompts Without Human Annotation](https://arxiv.org/pdf/2402.15759)***
-  
-  🔗 [**Project**](https://github.com/JZK00/TV-SAM)
-- In the SAM project, We proposed using large models to generate descriptions for segmentation targets, feeding theses descriptions to the detection model to produce bounding boxes for SAM, thereby achieving zero-shot segmentation. 
-- I was responsible for conceiving and implementing specific experiments. Firstly, I completed the evaluation of the SAM model on multiple modalities medical datasets. Then I verified the effectiveness of the improvement method driven by LLM (Large Language Models). 
-- The results show that the improved method performs well under zero-shot conditions, outperforming the Grounded-SAM baseline on most datasets. The project ultimately resulted in two papers, of which I am a co-first author. 
-</div>
-</div>
-
-## 📏 **T2i-Eval project**
-
-<div class='paper-box'><div class='paper-box-image'><img src='../images/t2ibench.png' alt="sym" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-  
-  📝 ***[Evaluating Hallucination in Text-to-Image Diffusion Models with Scene-Graph based Question-Answering Agent](https://arxiv.org/pdf/2412.05722)***
-  
-- In the T2i-Eval project, we proposed a method combining Scene Graph and Graph QA to score the quality of generated images, conducting a comprehensive evaluation of images from perspectives such as object omission, attribute inaccuracies, relational errors, and hallucinations.
-- I was responsible for generating evaluation dataset images, the specific design and experimentation of the Scene Graph part, achieving the construction of Scene Graphs through the use of GroundingDINO+BLIP VQA.
-- We constructed a human-evaluated dataset containing 12,000 images from 1,000 prompts and validated the effectiveness of our method. Compared with human evaluations, our Pearson and Kendall correlation coefficients surpassed those of T2ICompbench(Neurips 2023). This project ultimately resulted in one paper, for which I am a co-first author.
-
-</div>
-</div>
-
-# 🔭 Interests
-- 🎹 Piano (Amateur Level 10, Issued by Shanghai Conservatory of Music)
-- ✏️ Sketch & Quick Sketch (Amateur Level 4&6)
-- 🌄 Hiking
-- ⚽ Football (I'm a big fan of BVB.) <img src="../images/bvb.png" width="20em" height="20em" alt="bvb" style="vertical-align: middle;">
-- 🕹️ Games (CS2, Valorant, RainbowSix...)
-
-# 🌏 Visitor Map
-<script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=81TKUuZMt5oWrqheY_Uplk58eupAytSZp3e90mqEaKA&cl=ffffff&w=a"></script>
