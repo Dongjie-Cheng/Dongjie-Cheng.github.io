@@ -344,8 +344,8 @@ h1::before,
 .ed-sidebar {
   position: -webkit-sticky !important;
   position: sticky !important;
-  top: 4.8rem !important;
-  max-height: calc(100vh - 5.6rem);
+  top: 4.5rem !important;
+  max-height: calc(100vh - 5.2rem);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -402,14 +402,14 @@ h1::before,
   border: 1px solid var(--ed-rule);
   border-top: 2px solid var(--ed-accent);
   border-radius: 8px;
-  padding: 1.15rem 1.1rem 0.95rem;
+  padding: 0.95rem 1.05rem 0.85rem;
   box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), 0 12px 28px -16px rgba(26, 24, 22, 0.12);
 }
 
 .ed-profile__avatar {
   position: relative;
-  width: 106px;
-  height: 106px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
@@ -564,8 +564,8 @@ h1::before,
 }
 
 .ed-toc {
-  margin-top: 0.8rem;
-  padding-top: 0.7rem;
+  margin-top: 0.65rem;
+  padding-top: 0.58rem;
   border-top: 1px solid var(--ed-rule);
 }
 
@@ -576,21 +576,21 @@ h1::before,
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ed-ink-3);
-  margin-bottom: 0.38rem;
+  margin-bottom: 0.28rem;
   padding-left: 0.48rem;
 }
 
 .ed-toc__links {
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
+  gap: 0.02rem;
 }
 
 .ed-toc__links a {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.21rem 0.48rem;
+  padding: 0.18rem 0.48rem;
   border-radius: 5px;
   font-family: var(--ed-font-ui);
   font-size: 0.74rem;
