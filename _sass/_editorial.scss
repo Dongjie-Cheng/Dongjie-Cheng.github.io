@@ -981,38 +981,12 @@ html[data-theme="dark"] .ed-crest-polyu {
   color: var(--ed-ink-3);
 }
 
-.ed-visitor-details {
-  margin-top: 0.75rem;
-}
-
-.ed-visitor-summary {
-  display: inline-block;
-  font-family: var(--ed-font-ui);
-  font-size: 0.74rem;
-  color: var(--ed-ink-3);
-  cursor: pointer;
-  list-style: none;
-  border-bottom: 1px solid var(--ed-rule-strong);
-  padding-bottom: 1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.ed-visitor-summary::-webkit-details-marker {
-  display: none;
-}
-
-.ed-visitor-summary:hover {
-  color: var(--ed-accent);
-  border-bottom-color: var(--ed-accent);
-}
-
-.ed-visitor-frame {
-  margin-top: 1rem;
+.ed-visitor-box {
   max-width: 380px;
   padding: 0.75rem;
   border: 1px solid var(--ed-rule);
   border-radius: 6px;
-  background: var(--ed-bg-subtle);
+  background: var(--ed-img-bg);
 }
 
 /* Responsive Breakpoints
