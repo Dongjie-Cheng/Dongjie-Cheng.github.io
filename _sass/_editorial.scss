@@ -48,6 +48,8 @@ html {
   font-size: 16px !important;
   scroll-behavior: smooth;
   background-color: var(--ed-bg);
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 body {
@@ -59,6 +61,8 @@ body {
   font-size: 16px !important;
   line-height: 1.72 !important;
   font-optical-sizing: auto;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.22s ease, color 0.22s ease;
@@ -204,6 +208,7 @@ h1::before,
   grid-template-columns: 215px minmax(0, 1fr);
   gap: 3.5rem;
   align-items: start;
+  overflow: visible !important;
   animation: none !important;
 }
 
@@ -214,14 +219,18 @@ h1::before,
 }
 
 .sidebar,
+.ed-sidebar,
 .sidebar.sticky {
   float: none !important;
   width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
+  position: -webkit-sticky !important;
   position: sticky !important;
   top: 5.25rem !important;
+  align-self: start !important;
   opacity: 1 !important;
+  -webkit-transform: none !important;
   transform: none !important;
 }
 
@@ -1023,6 +1032,7 @@ html[data-theme="dark"] .ed-crest-polyu {
   }
 
   .sidebar,
+  .ed-sidebar,
   .sidebar.sticky {
     position: static !important;
     top: auto !important;
