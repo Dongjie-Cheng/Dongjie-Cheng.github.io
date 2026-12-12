@@ -15,6 +15,7 @@
   --ed-rule-strong: rgba(28, 25, 23, 0.22);
   --ed-timeline-rail: rgba(28, 25, 23, 0.28);
   --ed-accent: #8c2d38;
+  --ed-gold: #c49354;
   --ed-accent-soft: rgba(140, 45, 56, 0.08);
   --ed-accent-border: rgba(140, 45, 56, 0.28);
   --ed-accent-line: rgba(140, 45, 56, 0.36);
@@ -77,17 +78,27 @@ body {
   100% { transform: translate3d(1.8%, -1.2%, 0) scale(1.015); }
 }
 
+.ed-constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+}
+
 .ed-cursor-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 440px;
-  height: 440px;
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  background: radial-gradient(circle, rgba(140, 45, 56, 0.055) 0%, rgba(212, 165, 116, 0.03) 38%, transparent 70%);
+  background: radial-gradient(circle, rgba(140, 45, 56, 0.065) 0%, rgba(196, 147, 84, 0.045) 38%, transparent 70%);
   transform: translate3d(-500px, -500px, 0);
   transition: opacity 0.45s ease;
   will-change: transform;
@@ -132,8 +143,16 @@ body {
 .ed-progress__bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--ed-accent), #c05a67);
+  background: linear-gradient(90deg, var(--ed-accent), var(--ed-gold), var(--ed-accent));
+  background-size: 200% 100%;
+  box-shadow: 0 0 10px rgba(140, 45, 56, 0.35);
+  animation: ed-foil-flow 6s linear infinite;
   transition: width 0.12s linear;
+}
+
+@keyframes ed-foil-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 a {
@@ -434,30 +453,61 @@ h1::before,
    ========================================================================== */
 
 .ed-profile {
+  position: relative;
+  overflow: hidden;
   background: var(--ed-surface);
   border: 1px solid var(--ed-rule);
-  border-top: 2px solid var(--ed-accent);
-  border-radius: 8px;
-  padding: 0.95rem 1.05rem 0.85rem;
-  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), 0 12px 28px -16px rgba(26, 24, 22, 0.12);
+  border-radius: 10px;
+  padding: 1.05rem 1.05rem 0.9rem;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), 0 16px 36px -18px rgba(26, 24, 22, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ed-profile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--ed-accent) 0%, var(--ed-gold) 50%, var(--ed-accent) 100%);
+  background-size: 220% 100%;
+  animation: ed-foil-flow 8s ease-in-out infinite;
+  z-index: 2;
+}
+
+.ed-profile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(196, 147, 84, 0.11), transparent 72%);
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.ed-profile > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ed-profile__avatar {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 104px;
+  height: 104px;
   margin: 0 auto;
   border-radius: 50%;
-  padding: 4px;
-  overflow: hidden;
-  border: 1px solid var(--ed-rule-strong);
-  background: var(--ed-bg);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  padding: 3.5px;
+  background: conic-gradient(from 0deg, var(--ed-accent), var(--ed-gold), var(--ed-rule-strong), var(--ed-accent));
+  box-shadow: 0 8px 22px -12px rgba(140, 45, 56, 0.38);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
 
 .ed-profile__avatar:hover {
-  border-color: var(--ed-accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px -10px rgba(140, 45, 56, 0.48);
 }
 
 .ed-profile__avatar img {
@@ -466,7 +516,7 @@ h1::before,
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  border: none !important;
+  border: 2.5px solid var(--ed-surface) !important;
   padding: 0 !important;
 }
 
@@ -672,14 +722,20 @@ h1::before,
 .ed-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 1.35rem;
+  gap: 0.55rem;
+  min-height: 1.75rem;
+  padding: 0.22rem 0.78rem 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--ed-rule);
+  background: var(--ed-surface);
+  box-shadow: 0 2px 10px -6px rgba(26, 24, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   font-family: var(--ed-font-mono);
-  font-size: 0.71rem;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
-  color: var(--ed-ink-3);
-  margin-bottom: 0.8rem;
+  color: var(--ed-ink-2);
+  margin-bottom: 1rem;
+  max-width: 100%;
 }
 
 .ed-pulse-dot {
@@ -738,12 +794,21 @@ h1::before,
 .ed-ornament {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  color: var(--ed-accent);
-  opacity: 0.45;
-  font-size: 0.62rem;
-  margin: -0.75rem 0;
+  gap: 1rem;
+  color: var(--ed-gold);
+  font-size: 0.68rem;
+  margin: -0.65rem 0;
   user-select: none;
+}
+
+.ed-ornament span {
+  display: inline-block;
+  text-shadow: 0 0 12px rgba(196, 147, 84, 0.45);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-ornament.is-in span {
+  transform: rotate(180deg);
 }
 
 .ed-ornament::before,
@@ -753,6 +818,16 @@ h1::before,
   height: 4px;
   border-top: 1px solid var(--ed-rule-strong);
   border-bottom: 1px solid var(--ed-rule);
+  transform: scaleX(0.55);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-ornament::before { transform-origin: right; }
+.ed-ornament::after { transform-origin: left; }
+
+.ed-ornament.is-in::before,
+.ed-ornament.is-in::after {
+  transform: scaleX(1);
 }
 
 .ed-sec-header {
@@ -887,6 +962,7 @@ h1::before,
     animation: none !important;
   }
 
+  .ed-constellation,
   .ed-cursor-glow {
     display: none !important;
   }
@@ -906,6 +982,16 @@ h1::before,
   grid-template-columns: 74px minmax(0, 1fr);
   gap: 0.35rem 1rem;
   align-items: baseline;
+  padding: 0.24rem 0.55rem;
+  margin: 0 -0.55rem;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.ed-news-row:hover {
+  background: var(--ed-bg-hover);
+  border-left-color: var(--ed-accent-border);
 }
 
 .ed-news-date {
@@ -936,13 +1022,35 @@ h1::before,
    ========================================================================== */
 
 .ed-filters {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--ed-bg-subtle);
+  border: 1px solid var(--ed-rule);
+}
+
+.ed-filter-slider {
+  position: absolute;
+  top: 0.22rem;
+  left: 0;
+  height: calc(100% - 0.44rem);
+  border-radius: 999px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-accent-border);
+  box-shadow: 0 2px 8px -3px rgba(140, 45, 56, 0.22);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .ed-filter-btn {
-  padding: 0.25rem 0.65rem;
+  position: relative;
+  z-index: 1;
+  padding: 0.24rem 0.72rem;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
@@ -951,18 +1059,15 @@ h1::before,
   font-weight: 500;
   color: var(--ed-ink-3);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: color 0.18s ease;
 }
 
 .ed-filter-btn:hover {
   color: var(--ed-ink);
-  background: rgba(28, 25, 23, 0.04);
 }
 
 .ed-filter-btn.is-active {
   color: var(--ed-accent);
-  background: var(--ed-accent-soft);
-  border-color: var(--ed-accent-border);
 }
 
 .ed-pub-list {
@@ -1034,18 +1139,33 @@ h1::before,
   position: relative;
   background: var(--ed-img-bg);
   border: 1px solid var(--ed-img-frame);
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 6px;
   overflow: hidden;
   cursor: zoom-in;
-  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
-  transition: border-color 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 2px 5px rgba(26, 24, 22, 0.05);
+  transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.ed-pub-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 48%, rgba(196, 147, 84, 0.14) 54%, transparent 72%);
+  transform: translateX(-135%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ed-pub-figure:hover::after {
+  transform: translateX(135%);
 }
 
 .ed-pub-figure:hover {
-  border-color: var(--ed-rule-strong);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -14px rgba(26, 24, 22, 0.22);
+  border-color: var(--ed-accent-border);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -16px rgba(140, 45, 56, 0.24), 0 6px 14px -8px rgba(26, 24, 22, 0.12);
 }
 
 .ed-pub-figure img {
@@ -1097,10 +1217,11 @@ h1::before,
 .ed-plaque {
   display: inline-flex;
   align-items: center;
-  padding: 0.14rem 0.5rem;
+  padding: 0.15rem 0.54rem;
   border-radius: 4px;
-  background: var(--ed-accent-soft);
+  background: linear-gradient(135deg, var(--ed-accent-soft), rgba(196, 147, 84, 0.10));
   border: 1px solid var(--ed-accent-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
   color: var(--ed-accent);
   font-family: var(--ed-font-mono);
   font-size: 0.68rem;
@@ -1540,8 +1661,15 @@ h1::before,
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.65rem 0;
+  padding: 0.65rem 0.55rem;
+  margin: 0 -0.55rem;
+  border-radius: 6px;
   border-bottom: 1px solid var(--ed-rule);
+  transition: background 0.18s ease;
+}
+
+.ed-ledger__row:hover {
+  background: var(--ed-bg-hover);
 }
 
 .ed-ledger__row:first-child {
@@ -1708,14 +1836,33 @@ h1::before,
 }
 
 .ed-vmap-tile {
-  padding: 0.82rem 0.95rem;
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--ed-rule);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--ed-surface);
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
   box-shadow: 0 1px 2px rgba(26, 24, 22, 0.03);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ed-vmap-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), rgba(196, 147, 84, 0.12), transparent 72%);
+  transition: opacity 0.25s ease;
+}
+
+.ed-vmap-tile:hover {
+  border-color: var(--ed-accent-border);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(140, 45, 56, 0.25);
 }
 
 .ed-vmap-tile__label {
@@ -2092,12 +2239,22 @@ h1::before,
   }
 
   .ed-filters {
-    gap: 0.22rem;
+    gap: 0.18rem;
+    border-radius: 12px;
+  }
+
+  .ed-filter-slider {
+    display: none;
   }
 
   .ed-filter-btn {
-    padding: 0.2rem 0.5rem;
+    padding: 0.22rem 0.52rem;
     font-size: 0.7rem;
+  }
+
+  .ed-filter-btn.is-active {
+    background: var(--ed-surface);
+    border-color: var(--ed-accent-border);
   }
 }
 
@@ -2117,6 +2274,7 @@ h1::before,
     --ed-rule-strong: rgba(243, 239, 232, 0.22);
     --ed-timeline-rail: rgba(243, 239, 232, 0.36);
     --ed-accent: #e07a86;
+    --ed-gold: #deb075;
     --ed-accent-soft: rgba(224, 122, 134, 0.13);
     --ed-accent-border: rgba(224, 122, 134, 0.34);
     --ed-accent-line: rgba(224, 122, 134, 0.44);
@@ -2145,7 +2303,25 @@ h1::before,
   }
 
   .ed-progress__bar {
-    background: linear-gradient(90deg, #e07a86, #f0a1aa);
+    background: linear-gradient(90deg, #e07a86, #deb075, #e07a86);
+    background-size: 200% 100%;
+    box-shadow: 0 0 12px rgba(224, 122, 134, 0.55);
+  }
+
+  .ed-eyebrow {
+    box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 239, 232, 0.08);
+  }
+
+  .ed-filter-slider {
+    box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.5);
+  }
+
+  .ed-pub-figure::after {
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 248, 235, 0.28) 48%, rgba(222, 176, 117, 0.14) 54%, transparent 72%);
+  }
+
+  .ed-plaque {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   }
 
   .ed-masthead.is-scrolled {
@@ -2315,6 +2491,8 @@ h1::before,
 
 @media print {
   .ed-atmosphere,
+  .ed-constellation,
+  .ed-cursor-glow,
   .ed-grain,
   .ed-progress,
   .ed-masthead,

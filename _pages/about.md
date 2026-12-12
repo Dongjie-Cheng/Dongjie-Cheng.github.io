@@ -56,12 +56,13 @@ redirect_from:
   </div>
 </section>
 
-<div class="ed-ornament" aria-hidden="true">◆</div>
+<div class="ed-ornament ed-reveal" aria-hidden="true"><span>◆</span></div>
 
 <section id="publications" class="ed-section">
   <div class="ed-sec-header">
     <div class="ed-sec-heading"><span class="ed-sec-num">03</span><h2 class="ed-sec-title">Selected Publications</h2></div>
     <div class="ed-filters" id="ed-pub-filters">
+      <span class="ed-filter-slider" id="ed-filter-slider" aria-hidden="true"></span>
       <button type="button" class="ed-filter-btn is-active" data-filter="all">All (7)</button>
       <button type="button" class="ed-filter-btn" data-filter="omni">Multimodal &amp; Omni</button>
       <button type="button" class="ed-filter-btn" data-filter="medical">Medical Vision</button>
@@ -247,7 +248,7 @@ redirect_from:
   </div>
 </section>
 
-<div class="ed-ornament" aria-hidden="true">◆</div>
+<div class="ed-ornament ed-reveal" aria-hidden="true"><span>◆</span></div>
 
 <section id="education" class="ed-section ed-reveal">
   <div class="ed-sec-header">
