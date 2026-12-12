@@ -18,7 +18,7 @@ redirect_from:
 
 <section id="news" class="ed-section">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">02</span><h2 class="ed-sec-title">News</h2><span class="ed-sec-zh" lang="zh-Hans">动态</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">02</span><h2 class="ed-sec-title">News</h2></div>
   </div>
   <div class="ed-news-list">
   <div class="ed-news-row">
@@ -60,7 +60,7 @@ redirect_from:
 
 <section id="publications" class="ed-section">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">03</span><h2 class="ed-sec-title">Selected Publications</h2><span class="ed-sec-zh" lang="zh-Hans">代表论文</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">03</span><h2 class="ed-sec-title">Selected Publications</h2></div>
     <div class="ed-filters" id="ed-pub-filters">
       <span class="ed-filter-slider" id="ed-filter-slider" aria-hidden="true"></span>
       <button type="button" class="ed-filter-btn is-active" data-filter="all">All (7)</button>
@@ -252,7 +252,7 @@ redirect_from:
 
 <section id="education" class="ed-section ed-reveal">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">04</span><h2 class="ed-sec-title">Education</h2><span class="ed-sec-zh" lang="zh-Hans">教育背景</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">04</span><h2 class="ed-sec-title">Education</h2></div>
   </div>
   <div class="ed-edu-list">
   <div class="ed-edu-row">
@@ -281,7 +281,7 @@ redirect_from:
 
 <section id="experience" class="ed-section ed-reveal">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">05</span><h2 class="ed-sec-title">Experience</h2><span class="ed-sec-zh" lang="zh-Hans">科研经历</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">05</span><h2 class="ed-sec-title">Experience</h2></div>
   </div>
   <div class="ed-timeline">
   <div class="ed-timeline__item">
@@ -316,7 +316,7 @@ redirect_from:
 
 <section id="honors" class="ed-section ed-reveal">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">06</span><h2 class="ed-sec-title">Honors &amp; Awards</h2><span class="ed-sec-zh" lang="zh-Hans">荣誉奖项</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">06</span><h2 class="ed-sec-title">Honors &amp; Awards</h2></div>
   </div>
   <div class="ed-ledger">
   <div class="ed-ledger__row">
@@ -340,7 +340,7 @@ redirect_from:
 
 <section id="interests" class="ed-section ed-reveal">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">07</span><h2 class="ed-sec-title">Interests</h2><span class="ed-sec-zh" lang="zh-Hans">兴趣爱好</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">07</span><h2 class="ed-sec-title">Interests</h2></div>
   </div>
   <div class="ed-interest-list">
   <div class="ed-interest-row">
@@ -364,7 +364,7 @@ redirect_from:
 
 <section id="visitor-map" class="ed-section ed-reveal">
   <div class="ed-sec-header">
-    <div class="ed-sec-heading"><span class="ed-sec-num">08</span><h2 class="ed-sec-title">Visitor Map</h2><span class="ed-sec-zh" lang="zh-Hans">访客足迹</span></div>
+    <div class="ed-sec-heading"><span class="ed-sec-num">08</span><h2 class="ed-sec-title">Visitor Map</h2></div>
   </div>
   {% include visitor-map.html %}
 </section>
