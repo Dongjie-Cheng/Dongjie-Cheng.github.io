@@ -18,8 +18,27 @@
     </div>
   </div>
 
-  <div class="ed-vmap-stage">
+  <div class="ed-vmap-stage is-globe" id="ed-vmap-stage">
+    <div class="ed-vmap-mode" role="tablist" aria-label="Map view mode">
+      <button type="button" class="ed-vmap-mode-btn is-active" data-vmap-mode="globe" role="tab" aria-selected="true">3D Globe</button>
+      <button type="button" class="ed-vmap-mode-btn" data-vmap-mode="flat" role="tab" aria-selected="false">2D Map</button>
+    </div>
+    <div class="ed-vmap-globe-wrap" id="ed-globe-wrap">
+      <canvas class="ed-globe-canvas" id="ed-globe-canvas" aria-label="Interactive 3D visitor globe centered on Hong Kong"></canvas>
+      <span class="ed-globe-hint" aria-hidden="true">Drag to spin · Hong Kong</span>
+    </div>
     <svg class="ed-vmap-svg" viewBox="0 0 960 430" role="img" aria-label="World map of homepage visitors">
+      <g class="ed-vmap-graticule" aria-hidden="true">
+        <line x1="0" y1="72" x2="960" y2="72"></line>
+        <line x1="0" y1="163" x2="960" y2="163"></line>
+        <line x1="0" y1="254" x2="960" y2="254"></line>
+        <line x1="0" y1="345" x2="960" y2="345"></line>
+        <line x1="160" y1="0" x2="160" y2="430"></line>
+        <line x1="320" y1="0" x2="320" y2="430"></line>
+        <line x1="480" y1="0" x2="480" y2="430"></line>
+        <line x1="640" y1="0" x2="640" y2="430"></line>
+        <line x1="800" y1="0" x2="800" y2="430"></line>
+      </g>
       <g class="ed-vmap-land">
 <path class="ed-map-country" data-iso="FJ" data-name="Fiji" d="M955.0,307.4L956.6,307.8L956.1,309.3L954.5,309.7L953.0,309.4L952.8,308.0L953.8,307.0L955.0,307.4ZM958.3,305.2L956.6,305.9L956.3,304.8L957.6,304.1L958.4,304.0L960.0,303.0Z"></path>
 <path class="ed-map-country" data-iso="TZ" data-name="Tanzania" d="M570.4,257.2L580.5,263.7L580.7,265.5L584.5,268.5L583.3,272.3L583.5,274.0L585.2,275.1L585.3,275.9L584.5,277.7L584.7,278.6L584.5,280.1L585.4,282.0L586.5,284.9L587.5,285.6L585.4,287.4L582.5,288.5L580.9,288.5L579.9,289.4L578.1,289.5L577.4,289.9L574.2,289.0L572.2,289.3L571.4,285.1L570.5,283.7L570.0,282.9L567.4,282.3L565.8,281.4L564.1,280.9L563.1,280.4L562.0,279.6L560.5,275.8L559.0,274.1L558.5,272.4L558.7,270.8L558.2,268.0L559.3,267.8L560.3,266.8L561.3,265.2L562.0,263.6L561.3,261.7L562.0,261.3L562.2,259.5L561.1,257.8L562.1,257.4L565.0,257.5L570.4,257.2Z"></path>

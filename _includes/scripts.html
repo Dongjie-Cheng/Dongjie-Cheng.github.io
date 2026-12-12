@@ -2,6 +2,11 @@
 (function() {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var isDark = darkMq ? darkMq.matches : false;
+  if (darkMq && darkMq.addEventListener) {
+    darkMq.addEventListener('change', function(e) { isDark = e.matches; });
+  }
 
   var menuBtn = document.getElementById('ed-menu-toggle');
   var navLinks = document.getElementById('ed-nav-links');
@@ -49,15 +54,11 @@
   if (canvas && !reduceMotion && window.innerWidth > 720) {
     var ctx = canvas.getContext('2d');
     if (ctx) {
-      var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var isDark = darkMq ? darkMq.matches : false;
-      if (darkMq && darkMq.addEventListener) {
-        darkMq.addEventListener('change', function(e) { isDark = e.matches; });
-      }
       var cw = 0;
       var ch = 0;
       var dpr = 1;
       var pts = [];
+      var trail = [];
       var mouse = { x: -9999, y: -9999, active: false };
       var rafId = null;
 
@@ -154,6 +155,26 @@
           ctx.fill();
         }
 
+        if (trail.length > 1) {
+          for (var ti = trail.length - 1; ti >= 0; ti--) {
+            trail[ti].life -= 0.055;
+            if (trail[ti].life <= 0) trail.splice(ti, 1);
+          }
+          for (var tj = 1; tj < trail.length; tj++) {
+            var prevT = trail[tj - 1];
+            var currT = trail[tj];
+            var tRatio = tj / trail.length;
+            var tAlpha = Math.min(prevT.life, currT.life) * (isDark ? 0.22 : 0.14) * tRatio;
+            ctx.beginPath();
+            ctx.moveTo(prevT.x, prevT.y);
+            ctx.lineTo(currT.x, currT.y);
+            ctx.strokeStyle = 'rgba(' + goldRgb + ',' + tAlpha.toFixed(3) + ')';
+            ctx.lineWidth = 1.6 * tRatio;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+        }
+
         for (var s = sparks.length - 1; s >= 0; s--) {
           var sp = sparks[s];
           sp.x += sp.vx;
@@ -184,6 +205,10 @@
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         mouse.active = true;
+        if (!trail.length || Math.hypot(e.clientX - trail[trail.length - 1].x, e.clientY - trail[trail.length - 1].y) > 5) {
+          trail.push({ x: e.clientX, y: e.clientY, life: 1 });
+          if (trail.length > 16) trail.shift();
+        }
       }, { passive: true });
       document.addEventListener('mouseleave', function() {
         mouse.active = false;
@@ -309,6 +334,18 @@
         fig.style.transform = '';
       });
     });
+
+    document.querySelectorAll('.ed-cmd-btn, .ed-top-btn').forEach(function(el) {
+      el.addEventListener('mousemove', function(e) {
+        var r = el.getBoundingClientRect();
+        var dx = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        var dy = ((e.clientY - r.top) / r.height - 0.5) * 4;
+        el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+      }, { passive: true });
+      el.addEventListener('mouseleave', function() {
+        el.style.transform = '';
+      });
+    });
   }
 
   var catBtn = document.getElementById('ed-cat-easter');
@@ -349,13 +386,22 @@
   if (hktEl) {
     function updateHKT() {
       try {
+        var now = new Date();
         var t = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Asia/Hong_Kong',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false
-        }).format(new Date());
-        hktEl.textContent = 'HKT ' + t + ' \u00b7 GMT+8';
+        }).format(now);
+        var hr = parseInt(t.slice(0, 2), 10);
+        var sky = 'day';
+        var glyph = '\u2600';
+        if (hr >= 6 && hr < 11) { sky = 'dawn'; glyph = '\u2600'; }
+        else if (hr >= 11 && hr < 17) { sky = 'day'; glyph = '\u2600'; }
+        else if (hr >= 17 && hr < 20) { sky = 'dusk'; glyph = '\u25d0'; }
+        else { sky = 'night'; glyph = '\u263e'; }
+        document.body.setAttribute('data-hk-sky', sky);
+        hktEl.textContent = glyph + ' HKT ' + t + ' \u00b7 GMT+8';
       } catch (e) {
         hktEl.textContent = 'GMT+8';
       }
@@ -475,13 +521,27 @@
     });
   });
 
-  var figs = document.querySelectorAll('.ed-pub-figure');
+  var figs = Array.prototype.slice.call(document.querySelectorAll('.ed-pub-figure')).sort(function(a, b) {
+    var ca = a.closest('.ed-pub-row');
+    var cb = b.closest('.ed-pub-row');
+    return Number(ca ? ca.getAttribute('data-order') : 0) - Number(cb ? cb.getAttribute('data-order') : 0);
+  });
   if (figs.length) {
     var lb = document.createElement('div');
     lb.className = 'ed-lightbox';
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', 'Enlarged publication figure');
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'ed-lb-nav ed-lb-nav--prev';
+    prevBtn.setAttribute('aria-label', 'Previous figure');
+    prevBtn.textContent = '\u2190';
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'ed-lb-nav ed-lb-nav--next';
+    nextBtn.setAttribute('aria-label', 'Next figure');
+    nextBtn.textContent = '\u2192';
     var frame = document.createElement('div');
     frame.className = 'ed-lb-frame';
     var lbImg = document.createElement('img');
@@ -497,6 +557,8 @@
     capLeft.appendChild(lbTitle);
     var capRight = document.createElement('div');
     capRight.className = 'ed-lb-cap-right';
+    var lbCounter = document.createElement('span');
+    lbCounter.className = 'ed-lb-counter';
     var lbLink = document.createElement('a');
     lbLink.className = 'ed-lb-link';
     lbLink.target = '_blank';
@@ -505,41 +567,68 @@
     var lbEsc = document.createElement('span');
     lbEsc.className = 'ed-lb-esc';
     lbEsc.textContent = 'ESC';
+    capRight.appendChild(lbCounter);
     capRight.appendChild(lbLink);
     capRight.appendChild(lbEsc);
     cap.appendChild(capLeft);
     cap.appendChild(capRight);
     frame.appendChild(lbImg);
     frame.appendChild(cap);
+    lb.appendChild(prevBtn);
     lb.appendChild(frame);
+    lb.appendChild(nextBtn);
     document.body.appendChild(lb);
 
-    function closeLb() { lb.classList.remove('is-open'); }
-    frame.addEventListener('click', function(e) { e.stopPropagation(); });
-    lb.addEventListener('click', closeLb);
-    lbEsc.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeLb();
-    });
-
-    figs.forEach(function(fig) {
-      fig.addEventListener('click', function() {
-        var img = fig.querySelector('img');
-        var card = fig.closest('.ed-pub-row');
-        if (!img || !card) return;
-        var venueEl = card.querySelector('.ed-plaque, .ed-preprint-tag');
-        var titleEl = card.querySelector('.ed-pub-title');
-        var linkEl = card.querySelector('a.ed-action-link');
+    var curLbIdx = 0;
+    function showLbIndex(idx, animate) {
+      curLbIdx = (idx + figs.length) % figs.length;
+      var fig = figs[curLbIdx];
+      var img = fig.querySelector('img');
+      var card = fig.closest('.ed-pub-row');
+      if (!img || !card) return;
+      var venueEl = card.querySelector('.ed-plaque, .ed-preprint-tag');
+      var titleEl = card.querySelector('.ed-pub-title');
+      var linkEl = card.querySelector('a.ed-action-link');
+      function applyData() {
         lbImg.src = img.src;
         lbImg.alt = img.alt || '';
         lbVenue.textContent = venueEl ? venueEl.textContent.trim().split('\u00b7')[0].trim() : '';
         lbTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+        lbCounter.textContent = (curLbIdx + 1) + ' / ' + figs.length;
         if (linkEl) {
           lbLink.href = linkEl.href;
           lbLink.style.display = 'inline';
         } else {
           lbLink.style.display = 'none';
         }
+      }
+      if (animate && !reduceMotion) {
+        lbImg.classList.add('is-swap');
+        setTimeout(function() {
+          applyData();
+          lbImg.classList.remove('is-swap');
+        }, 120);
+      } else {
+        applyData();
+      }
+    }
+
+    function closeLb() { lb.classList.remove('is-open'); }
+    frame.addEventListener('click', function(e) { e.stopPropagation(); });
+    prevBtn.addEventListener('click', function(e) { e.stopPropagation(); showLbIndex(curLbIdx - 1, true); });
+    nextBtn.addEventListener('click', function(e) { e.stopPropagation(); showLbIndex(curLbIdx + 1, true); });
+    lb.addEventListener('click', closeLb);
+    lbEsc.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showLbIndex(curLbIdx - 1, true);
+      else if (e.key === 'ArrowRight') showLbIndex(curLbIdx + 1, true);
+    });
+
+    figs.forEach(function(fig, idx) {
+      fig.addEventListener('click', function() {
+        showLbIndex(idx, false);
         lb.classList.add('is-open');
       });
     });
@@ -735,20 +824,34 @@
 
   var masthead = document.getElementById('ed-masthead');
   var progBar = document.getElementById('ed-prog-bar');
+  var floatTop = document.getElementById('ed-float-top');
+  var floatProg = document.getElementById('ed-float-prog');
   var sections = Array.prototype.slice.call(document.querySelectorAll('.ed-main > section[id]'));
   var tocLinks = document.querySelectorAll('#ed-toc-nav a');
   var topLinks = document.querySelectorAll('#ed-nav-links a');
-  if (progBar || sections.length || masthead) {
+  if (floatTop) {
+    floatTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+  if (progBar || sections.length || masthead || floatTop) {
     function onScroll() {
       var scrollTop = window.scrollY || window.pageYOffset || 0;
       var vh = window.innerHeight || 0;
       var scrollH = document.documentElement.scrollHeight;
       var docH = scrollH - vh;
+      var pct = docH > 0 ? Math.min(1, Math.max(0, scrollTop / docH)) : 0;
       if (masthead) {
         masthead.classList.toggle('is-scrolled', scrollTop > 12);
       }
       if (progBar) {
-        progBar.style.width = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) + '%' : '0%';
+        progBar.style.width = (pct * 100).toFixed(2) + '%';
+      }
+      if (floatTop) {
+        floatTop.classList.toggle('is-show', scrollTop > 380);
+      }
+      if (floatProg) {
+        floatProg.style.strokeDashoffset = (110 * (1 - pct)).toFixed(1);
       }
       revealVisible();
       if (sections.length) {
@@ -779,13 +882,28 @@
 
   var vmap = document.getElementById('ed-vmap');
   if (vmap) {
-    var stage = vmap.querySelector('.ed-vmap-stage');
+    var stage = document.getElementById('ed-vmap-stage') || vmap.querySelector('.ed-vmap-stage');
     var arcsG = document.getElementById('ed-vmap-arcs');
     var pinsG = document.getElementById('ed-vmap-pins');
     var tip = document.getElementById('ed-vmap-tip');
     var regionsBox = document.getElementById('ed-vmap-regions');
+    var globeCanvas = document.getElementById('ed-globe-canvas');
+    var modeBtns = vmap.querySelectorAll('.ed-vmap-mode-btn');
     var vmapTargets = { pv: 0, vis: 0, cnt: 0 };
     var vmapCounted = false;
+    var globeFocusFn = null;
+
+    modeBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var m = btn.getAttribute('data-vmap-mode');
+        modeBtns.forEach(function(b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (stage) stage.classList.toggle('is-globe', m === 'globe');
+      });
+    });
 
     function runVmapCounts() {
       if (vmapCounted) return;
@@ -811,151 +929,539 @@
       if (tip) tip.classList.remove('is-show');
     }
 
-    fetch('/files/visitors.json')
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(data) {
-        if (!data) return;
+    var regionCoords = {
+      US: { lat: 38.0, lon: -97.0 },
+      HK: { lat: 22.3, lon: 114.2 },
+      AU: { lat: -26.0, lon: 134.0 },
+      SG: { lat: 1.35, lon: 103.8 },
+      GB: { lat: 53.5, lon: -2.0 },
+      CA: { lat: 52.0, lon: -98.0 }
+    };
 
-        var pvEl = vmap.querySelector('[data-vmap-pv]');
-        var visEl = vmap.querySelector('[data-vmap-vis]');
-        var cntEl = vmap.querySelector('[data-vmap-cnt]');
-        vmapTargets.pv = Number(data.pageviews) || 0;
-        vmapTargets.vis = Number(data.visits) || 0;
-        vmapTargets.cnt = Number(data.countries_count) || 0;
-        if (pvEl && vmapTargets.pv) pvEl.textContent = vmapTargets.pv.toLocaleString();
-        if (visEl && vmapTargets.vis) visEl.textContent = vmapTargets.vis.toLocaleString();
-        if (cntEl && vmapTargets.cnt) cntEl.textContent = String(vmapTargets.cnt);
+    Promise.all([
+      fetch('/files/visitors.json').then(function(r) { return r.ok ? r.json() : null; }),
+      fetch('/files/world-globe.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; })
+    ]).then(function(results) {
+      var data = results[0];
+      var globeGeo = results[1];
+      if (!data) return;
 
-        if ('IntersectionObserver' in window) {
-          var vIo = new IntersectionObserver(function(entries) {
-            entries.forEach(function(en) {
-              if (en.isIntersecting) {
-                runVmapCounts();
-                vIo.unobserve(en.target);
+      var pvEl = vmap.querySelector('[data-vmap-pv]');
+      var visEl = vmap.querySelector('[data-vmap-vis]');
+      var cntEl = vmap.querySelector('[data-vmap-cnt]');
+      vmapTargets.pv = Number(data.pageviews) || 0;
+      vmapTargets.vis = Number(data.visits) || 0;
+      vmapTargets.cnt = Number(data.countries_count) || 0;
+      if (pvEl && vmapTargets.pv) pvEl.textContent = vmapTargets.pv.toLocaleString();
+      if (visEl && vmapTargets.vis) visEl.textContent = vmapTargets.vis.toLocaleString();
+      if (cntEl && vmapTargets.cnt) cntEl.textContent = String(vmapTargets.cnt);
+
+      if ('IntersectionObserver' in window) {
+        var vIo = new IntersectionObserver(function(entries) {
+          entries.forEach(function(en) {
+            if (en.isIntersecting) {
+              runVmapCounts();
+              vIo.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        vIo.observe(vmap);
+      }
+
+      var cMap = {};
+      (data.countries || []).forEach(function(c) {
+        cMap[c.code] = c;
+      });
+
+      var countryPathByIso = {};
+      var pillByIso = {};
+
+      vmap.querySelectorAll('.ed-map-country').forEach(function(path) {
+        var iso = path.getAttribute('data-iso');
+        if (iso) countryPathByIso[iso] = path;
+        var info = iso ? cMap[iso] : null;
+        if (!info) return;
+        var n = info.visits;
+        var lvl = n >= 100 ? '4' : (n >= 25 ? '3' : (n >= 8 ? '2' : '1'));
+        path.setAttribute('data-level', lvl);
+        path.setAttribute('data-visits', String(n));
+        path.addEventListener('mousemove', function(e) {
+          showTip(e, info.name + ' \u00b7 ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
+        });
+        path.addEventListener('mouseenter', function() {
+          if (iso && pillByIso[iso]) pillByIso[iso].classList.add('is-hl');
+        });
+        path.addEventListener('mouseleave', function() {
+          hideTip();
+          if (iso && pillByIso[iso]) pillByIso[iso].classList.remove('is-hl');
+        });
+      });
+
+      if (regionsBox && data.countries) {
+        data.countries.slice(0, 6).forEach(function(c) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ed-vmap-rpill';
+          btn.innerHTML = c.name + ' <b>' + Number(c.visits).toLocaleString() + '</b>';
+          btn.addEventListener('mouseenter', function() {
+            btn.classList.add('is-hl');
+            if (countryPathByIso[c.code]) countryPathByIso[c.code].classList.add('is-hl');
+          });
+          btn.addEventListener('mouseleave', function() {
+            btn.classList.remove('is-hl');
+            if (countryPathByIso[c.code]) countryPathByIso[c.code].classList.remove('is-hl');
+          });
+          btn.addEventListener('click', function() {
+            var rc = regionCoords[c.code];
+            if (rc && globeFocusFn) globeFocusFn(rc.lon, rc.lat, c.code);
+          });
+          pillByIso[c.code] = btn;
+          regionsBox.appendChild(btn);
+        });
+      }
+
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var hubs = [
+        { code: 'US', lat: 37.75, lon: -97.82 },
+        { code: 'AU', lat: -33.49, lon: 143.21 },
+        { code: 'SG', lat: 1.31, lon: 103.68 },
+        { code: 'GB', lat: 51.5, lon: -0.12 },
+        { code: 'CA', lat: 43.65, lon: -79.38 },
+        { code: 'SE', lat: 59.86, lon: 17.65 },
+        { code: 'AE', lat: 24.46, lon: 54.36 },
+        { code: 'JP', lat: 35.69, lon: 139.75 }
+      ];
+      if (arcsG) {
+        var hkX = (114.17 + 180) / 360 * 960;
+        var hkY = (84 - 22.3) / 142 * 430;
+        hubs.forEach(function(h, idx) {
+          var x2 = (h.lon + 180) / 360 * 960;
+          var y2 = (84 - h.lat) / 142 * 430;
+          var mx = (hkX + x2) / 2;
+          var dist = Math.sqrt((x2 - hkX) * (x2 - hkX) + (y2 - hkY) * (y2 - hkY));
+          var lift = Math.min(95, dist * 0.28);
+          var my = Math.min(hkY, y2) - lift;
+          if (my < 14) my = 14;
+          var dStr = 'M' + hkX.toFixed(1) + ',' + hkY.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1);
+          var bgArc = document.createElementNS(svgNS, 'path');
+          bgArc.setAttribute('d', dStr);
+          bgArc.setAttribute('class', 'ed-vmap-arc-bg');
+          arcsG.appendChild(bgArc);
+          var flowArc = document.createElementNS(svgNS, 'path');
+          flowArc.setAttribute('d', dStr);
+          flowArc.setAttribute('class', 'ed-vmap-arc-flow');
+          flowArc.style.animationDelay = (idx * 0.72).toFixed(2) + 's';
+          arcsG.appendChild(flowArc);
+        });
+      }
+
+      if (pinsG && data.points) {
+        var haloIdx = 0;
+        data.points.forEach(function(pt) {
+          var lat = Math.max(-58, Math.min(84, Number(pt.lat)));
+          var lon = Number(pt.lon);
+          var cx = ((lon + 180) / 360 * 960).toFixed(1);
+          var cy = ((84 - lat) / 142 * 430).toFixed(1);
+          var n = Number(pt.visits) || 1;
+          var r = n >= 80 ? 5.2 : (n >= 25 ? 4.1 : (n >= 8 ? 3.2 : 2.3));
+
+          if (n >= 15) {
+            var halo = document.createElementNS(svgNS, 'circle');
+            halo.setAttribute('cx', cx);
+            halo.setAttribute('cy', cy);
+            halo.setAttribute('r', (r + 4.2).toFixed(1));
+            halo.setAttribute('class', 'ed-vmap-pin-halo');
+            halo.style.animationDelay = ((haloIdx % 7) * 0.48).toFixed(2) + 's';
+            haloIdx += 1;
+            pinsG.appendChild(halo);
+          }
+
+          var dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', cx);
+          dot.setAttribute('cy', cy);
+          dot.setAttribute('r', r.toFixed(1));
+          dot.setAttribute('class', 'ed-vmap-pin');
+          dot.addEventListener('mousemove', function(e) {
+            showTip(e, pt.label + ' \u00b7 ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
+          });
+          dot.addEventListener('mouseleave', hideTip);
+          pinsG.appendChild(dot);
+        });
+      }
+
+      if (globeCanvas && globeGeo) {
+        var gCtx = globeCanvas.getContext('2d');
+        if (gCtx) {
+          var DEG = Math.PI / 180;
+          var rotLon = -114.2 * DEG;
+          var rotLat = 20.0 * DEG;
+          var targetLon = null;
+          var targetLat = null;
+          var velLon = 0;
+          var velLat = 0;
+          var dragging = false;
+          var lastX = 0;
+          var lastY = 0;
+          var gw = 0;
+          var gh = 0;
+          var gRad = 150;
+          var gCx = 0;
+          var gCy = 0;
+          var globeVisible = true;
+          var globeRaf = null;
+          var hlIso = '';
+          var hlUntil = 0;
+          var screenPins = [];
+
+          function toVec(lonDeg, latDeg) {
+            var la = latDeg * DEG;
+            var lo = lonDeg * DEG;
+            var cl = Math.cos(la);
+            return [cl * Math.sin(lo), Math.sin(la), cl * Math.cos(lo)];
+          }
+
+          var geoBaked = globeGeo.map(function(c) {
+            var info = c.i ? cMap[c.i] : null;
+            var n = info ? info.visits : 0;
+            var lvl = n >= 100 ? 4 : (n >= 25 ? 3 : (n >= 8 ? 2 : (n >= 1 ? 1 : 0)));
+            return {
+              iso: c.i,
+              lvl: lvl,
+              rings: c.r.map(function(ring) {
+                return ring.map(function(p) { return toVec(p[0], p[1]); });
+              })
+            };
+          });
+
+          var pinBaked = (data.points || []).map(function(pt) {
+            return {
+              v: toVec(Number(pt.lon), Number(pt.lat)),
+              label: pt.label,
+              visits: Number(pt.visits) || 1
+            };
+          });
+
+          var hkVec = toVec(114.17, 22.3);
+          var arcBaked = hubs.map(function(h, idx) {
+            var v2 = toVec(h.lon, h.lat);
+            var dot = Math.max(-0.999, Math.min(0.999, hkVec[0]*v2[0] + hkVec[1]*v2[1] + hkVec[2]*v2[2]));
+            var omega = Math.acos(dot);
+            var sinO = Math.sin(omega) || 1;
+            var steps = 28;
+            var pts3 = [];
+            for (var k = 0; k <= steps; k++) {
+              var t = k / steps;
+              var a = Math.sin((1 - t) * omega) / sinO;
+              var b = Math.sin(t * omega) / sinO;
+              var alt = 1 + Math.sin(Math.PI * t) * Math.min(0.28, omega * 0.14);
+              pts3.push([
+                (a * hkVec[0] + b * v2[0]) * alt,
+                (a * hkVec[1] + b * v2[1]) * alt,
+                (a * hkVec[2] + b * v2[2]) * alt
+              ]);
+            }
+            return { pts: pts3, phase: idx * 0.14, code: h.code };
+          });
+
+          function proj(v) {
+            var cosLo = Math.cos(rotLon);
+            var sinLo = Math.sin(rotLon);
+            var cosLa = Math.cos(rotLat);
+            var sinLa = Math.sin(rotLat);
+            var x1 = v[0] * cosLo + v[2] * sinLo;
+            var z1 = -v[0] * sinLo + v[2] * cosLo;
+            var y2 = v[1] * cosLa - z1 * sinLa;
+            var z2 = v[1] * sinLa + z1 * cosLa;
+            return [gCx + x1 * gRad, gCy - y2 * gRad, z2];
+          }
+
+          function resizeGlobe() {
+            var dprG = Math.min(window.devicePixelRatio || 1, 2);
+            var rect = globeCanvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            gw = rect.width;
+            gh = rect.height;
+            globeCanvas.width = Math.floor(gw * dprG);
+            globeCanvas.height = Math.floor(gh * dprG);
+            gCtx.setTransform(dprG, 0, 0, dprG, 0, 0);
+            gCx = gw / 2;
+            gCy = gh / 2;
+            gRad = Math.min(gw, gh) * 0.43;
+          }
+
+          globeFocusFn = function(lonDeg, latDeg, iso) {
+            targetLon = -lonDeg * DEG;
+            targetLat = Math.max(-55, Math.min(55, latDeg * 0.72)) * DEG;
+            velLon = 0;
+            velLat = 0;
+            hlIso = iso || '';
+            hlUntil = performance.now() + 2600;
+            if (stage && !stage.classList.contains('is-globe')) {
+              modeBtns.forEach(function(b) {
+                var on = b.getAttribute('data-vmap-mode') === 'globe';
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+              });
+              stage.classList.add('is-globe');
+              setTimeout(resizeGlobe, 20);
+            }
+          };
+
+          function drawGlobe(ts) {
+            if (!globeVisible || (stage && !stage.classList.contains('is-globe'))) {
+              globeRaf = null;
+              return;
+            }
+            if (!gw || !gh) resizeGlobe();
+            if (!gw || !gh) { globeRaf = requestAnimationFrame(drawGlobe); return; }
+
+            if (!dragging) {
+              if (targetLon !== null) {
+                var dLo = targetLon - rotLon;
+                while (dLo > Math.PI) dLo -= Math.PI * 2;
+                while (dLo < -Math.PI) dLo += Math.PI * 2;
+                var dLa = targetLat - rotLat;
+                rotLon += dLo * 0.085;
+                rotLat += dLa * 0.085;
+                if (Math.abs(dLo) < 0.004 && Math.abs(dLa) < 0.004) {
+                  targetLon = null;
+                  targetLat = null;
+                }
+              } else {
+                rotLon += velLon;
+                rotLat = Math.max(-1.05, Math.min(1.05, rotLat + velLat));
+                velLon *= 0.94;
+                velLat *= 0.92;
+                if (!reduceMotion && Math.abs(velLon) < 0.0008) {
+                  rotLon -= 0.0022;
+                }
               }
-            });
-          }, { threshold: 0.15 });
-          vIo.observe(vmap);
-        }
-
-        var cMap = {};
-        (data.countries || []).forEach(function(c) {
-          cMap[c.code] = c;
-        });
-
-        var countryPathByIso = {};
-        var pillByIso = {};
-
-        vmap.querySelectorAll('.ed-map-country').forEach(function(path) {
-          var iso = path.getAttribute('data-iso');
-          if (iso) countryPathByIso[iso] = path;
-          var info = iso ? cMap[iso] : null;
-          if (!info) return;
-          var n = info.visits;
-          var lvl = n >= 100 ? '4' : (n >= 25 ? '3' : (n >= 8 ? '2' : '1'));
-          path.setAttribute('data-level', lvl);
-          path.setAttribute('data-visits', String(n));
-          path.addEventListener('mousemove', function(e) {
-            showTip(e, info.name + ' \u00b7 ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
-          });
-          path.addEventListener('mouseenter', function() {
-            if (iso && pillByIso[iso]) pillByIso[iso].classList.add('is-hl');
-          });
-          path.addEventListener('mouseleave', function() {
-            hideTip();
-            if (iso && pillByIso[iso]) pillByIso[iso].classList.remove('is-hl');
-          });
-        });
-
-        if (regionsBox && data.countries) {
-          data.countries.slice(0, 6).forEach(function(c) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'ed-vmap-rpill';
-            btn.innerHTML = c.name + ' <b>' + Number(c.visits).toLocaleString() + '</b>';
-            btn.addEventListener('mouseenter', function() {
-              btn.classList.add('is-hl');
-              if (countryPathByIso[c.code]) countryPathByIso[c.code].classList.add('is-hl');
-            });
-            btn.addEventListener('mouseleave', function() {
-              btn.classList.remove('is-hl');
-              if (countryPathByIso[c.code]) countryPathByIso[c.code].classList.remove('is-hl');
-            });
-            pillByIso[c.code] = btn;
-            regionsBox.appendChild(btn);
-          });
-        }
-
-        var svgNS = 'http://www.w3.org/2000/svg';
-        if (arcsG) {
-          var hkX = (114.17 + 180) / 360 * 960;
-          var hkY = (84 - 22.3) / 142 * 430;
-          var hubs = [
-            { lat: 37.75, lon: -97.82 },
-            { lat: -33.49, lon: 143.21 },
-            { lat: 1.31, lon: 103.68 },
-            { lat: 51.5, lon: -0.12 },
-            { lat: 43.65, lon: -79.38 },
-            { lat: 59.86, lon: 17.65 },
-            { lat: 24.46, lon: 54.36 },
-            { lat: 35.69, lon: 139.75 }
-          ];
-          hubs.forEach(function(h, idx) {
-            var x2 = (h.lon + 180) / 360 * 960;
-            var y2 = (84 - h.lat) / 142 * 430;
-            var mx = (hkX + x2) / 2;
-            var dist = Math.sqrt((x2 - hkX) * (x2 - hkX) + (y2 - hkY) * (y2 - hkY));
-            var lift = Math.min(95, dist * 0.28);
-            var my = Math.min(hkY, y2) - lift;
-            if (my < 14) my = 14;
-            var dStr = 'M' + hkX.toFixed(1) + ',' + hkY.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1);
-            var bgArc = document.createElementNS(svgNS, 'path');
-            bgArc.setAttribute('d', dStr);
-            bgArc.setAttribute('class', 'ed-vmap-arc-bg');
-            arcsG.appendChild(bgArc);
-            var flowArc = document.createElementNS(svgNS, 'path');
-            flowArc.setAttribute('d', dStr);
-            flowArc.setAttribute('class', 'ed-vmap-arc-flow');
-            flowArc.style.animationDelay = (idx * 0.72).toFixed(2) + 's';
-            arcsG.appendChild(flowArc);
-          });
-        }
-
-        if (pinsG && data.points) {
-          var haloIdx = 0;
-          data.points.forEach(function(pt) {
-            var lat = Math.max(-58, Math.min(84, Number(pt.lat)));
-            var lon = Number(pt.lon);
-            var cx = ((lon + 180) / 360 * 960).toFixed(1);
-            var cy = ((84 - lat) / 142 * 430).toFixed(1);
-            var n = Number(pt.visits) || 1;
-            var r = n >= 80 ? 5.2 : (n >= 25 ? 4.1 : (n >= 8 ? 3.2 : 2.3));
-
-            if (n >= 15) {
-              var halo = document.createElementNS(svgNS, 'circle');
-              halo.setAttribute('cx', cx);
-              halo.setAttribute('cy', cy);
-              halo.setAttribute('r', (r + 4.2).toFixed(1));
-              halo.setAttribute('class', 'ed-vmap-pin-halo');
-              halo.style.animationDelay = ((haloIdx % 7) * 0.48).toFixed(2) + 's';
-              haloIdx += 1;
-              pinsG.appendChild(halo);
             }
 
-            var dot = document.createElementNS(svgNS, 'circle');
-            dot.setAttribute('cx', cx);
-            dot.setAttribute('cy', cy);
-            dot.setAttribute('r', r.toFixed(1));
-            dot.setAttribute('class', 'ed-vmap-pin');
-            dot.addEventListener('mousemove', function(e) {
-              showTip(e, pt.label + ' \u00b7 ' + n.toLocaleString() + (n === 1 ? ' visit' : ' visits'));
-            });
-            dot.addEventListener('mouseleave', hideTip);
-            pinsG.appendChild(dot);
+            gCtx.clearRect(0, 0, gw, gh);
+
+            var haloGrad = gCtx.createRadialGradient(gCx, gCy, gRad * 0.85, gCx, gCy, gRad * 1.18);
+            haloGrad.addColorStop(0, isDark ? 'rgba(224,122,134,0.16)' : 'rgba(140,45,56,0.09)');
+            haloGrad.addColorStop(0.6, isDark ? 'rgba(222,176,117,0.06)' : 'rgba(196,147,84,0.04)');
+            haloGrad.addColorStop(1, 'transparent');
+            gCtx.beginPath();
+            gCtx.arc(gCx, gCy, gRad * 1.18, 0, Math.PI * 2);
+            gCtx.fillStyle = haloGrad;
+            gCtx.fill();
+
+            var sphereGrad = gCtx.createRadialGradient(gCx - gRad * 0.32, gCy - gRad * 0.32, gRad * 0.12, gCx, gCy, gRad);
+            if (isDark) {
+              sphereGrad.addColorStop(0, '#27221d');
+              sphereGrad.addColorStop(0.65, '#191613');
+              sphereGrad.addColorStop(1, '#110f0d');
+            } else {
+              sphereGrad.addColorStop(0, '#fdfbf7');
+              sphereGrad.addColorStop(0.7, '#efe9dd');
+              sphereGrad.addColorStop(1, '#e1d8c7');
+            }
+            gCtx.beginPath();
+            gCtx.arc(gCx, gCy, gRad, 0, Math.PI * 2);
+            gCtx.fillStyle = sphereGrad;
+            gCtx.fill();
+
+            gCtx.save();
+            gCtx.beginPath();
+            gCtx.arc(gCx, gCy, gRad, 0, Math.PI * 2);
+            gCtx.clip();
+
+            gCtx.strokeStyle = isDark ? 'rgba(243,239,232,0.065)' : 'rgba(28,25,23,0.065)';
+            gCtx.lineWidth = 0.7;
+            for (var latG = -60; latG <= 60; latG += 30) {
+              gCtx.beginPath();
+              var penDown = false;
+              for (var loG = -180; loG <= 180; loG += 6) {
+                var gp = proj(toVec(loG, latG));
+                if (gp[2] > 0) {
+                  if (!penDown) { gCtx.moveTo(gp[0], gp[1]); penDown = true; }
+                  else gCtx.lineTo(gp[0], gp[1]);
+                } else {
+                  penDown = false;
+                }
+              }
+              gCtx.stroke();
+            }
+            for (var lonM = -180; lonM < 180; lonM += 30) {
+              gCtx.beginPath();
+              var penM = false;
+              for (var laM = -84; laM <= 84; laM += 6) {
+                var mp = proj(toVec(lonM, laM));
+                if (mp[2] > 0) {
+                  if (!penM) { gCtx.moveTo(mp[0], mp[1]); penM = true; }
+                  else gCtx.lineTo(mp[0], mp[1]);
+                } else {
+                  penM = false;
+                }
+              }
+              gCtx.stroke();
+            }
+
+            var fills = isDark
+              ? ['#2f2924', '#502c32', '#7e3944', '#b24e5d', '#e07a86']
+              : ['#e4dccb', '#e6c6ca', '#d49ba3', '#b55e6a', '#8c2d38'];
+            var cStroke = isDark ? 'rgba(21,19,17,0.85)' : 'rgba(248,245,239,0.85)';
+            var nowMs = ts || performance.now();
+
+            for (var ci = 0; ci < geoBaked.length; ci++) {
+              var country = geoBaked[ci];
+              var isHl = hlIso && country.iso === hlIso && nowMs < hlUntil;
+              gCtx.fillStyle = isHl ? (isDark ? '#f2c68a' : '#c49354') : fills[country.lvl];
+              gCtx.strokeStyle = cStroke;
+              gCtx.lineWidth = 0.65;
+              for (var ri = 0; ri < country.rings.length; ri++) {
+                var ring = country.rings[ri];
+                var visCount = 0;
+                gCtx.beginPath();
+                for (var pi = 0; pi < ring.length; pi++) {
+                  var pp = proj(ring[pi]);
+                  if (pp[2] > -0.05) visCount += 1;
+                  if (pi === 0) gCtx.moveTo(pp[0], pp[1]);
+                  else gCtx.lineTo(pp[0], pp[1]);
+                }
+                if (visCount >= 2) {
+                  gCtx.closePath();
+                  gCtx.fill();
+                  gCtx.stroke();
+                }
+              }
+            }
+
+            var tCycle = ((ts || 0) * 0.00022) % 1;
+            for (var ai = 0; ai < arcBaked.length; ai++) {
+              var arc = arcBaked[ai];
+              var aPts = arc.pts;
+              var isArcHl = hlIso && arc.code === hlIso && nowMs < hlUntil;
+              gCtx.beginPath();
+              var arcDrawing = false;
+              for (var ak = 0; ak < aPts.length; ak++) {
+                var ap = proj(aPts[ak]);
+                if (ap[2] > -0.08) {
+                  if (!arcDrawing) { gCtx.moveTo(ap[0], ap[1]); arcDrawing = true; }
+                  else gCtx.lineTo(ap[0], ap[1]);
+                } else {
+                  arcDrawing = false;
+                }
+              }
+              gCtx.strokeStyle = isArcHl
+                ? (isDark ? 'rgba(242,198,138,0.75)' : 'rgba(196,147,84,0.75)')
+                : (isDark ? 'rgba(224,122,134,0.34)' : 'rgba(140,45,56,0.28)');
+              gCtx.lineWidth = isArcHl ? 1.8 : 1.0;
+              gCtx.stroke();
+
+              var headT = (tCycle + arc.phase) % 1;
+              var hIdx = Math.floor(headT * (aPts.length - 1));
+              var hp = proj(aPts[hIdx]);
+              if (hp[2] > 0) {
+                gCtx.beginPath();
+                gCtx.arc(hp[0], hp[1], isArcHl ? 3.4 : 2.3, 0, Math.PI * 2);
+                gCtx.fillStyle = isDark ? '#f5cf96' : '#c49354';
+                gCtx.fill();
+              }
+            }
+
+            screenPins = [];
+            for (var ki = 0; ki < pinBaked.length; ki++) {
+              var pin = pinBaked[ki];
+              var kp = proj(pin.v);
+              if (kp[2] <= 0.04) continue;
+              var pr = pin.visits >= 80 ? 4.2 : (pin.visits >= 25 ? 3.3 : (pin.visits >= 8 ? 2.6 : 1.9));
+              if (pin.visits >= 20) {
+                var pulse = 1 + 0.35 * Math.sin((ts || 0) * 0.0025 + ki);
+                gCtx.beginPath();
+                gCtx.arc(kp[0], kp[1], pr + 3.2 * pulse, 0, Math.PI * 2);
+                gCtx.fillStyle = isDark ? 'rgba(242,154,164,0.26)' : 'rgba(140,45,56,0.20)';
+                gCtx.fill();
+              }
+              gCtx.beginPath();
+              gCtx.arc(kp[0], kp[1], pr, 0, Math.PI * 2);
+              gCtx.fillStyle = isDark ? '#ffd0d5' : '#8c2d38';
+              gCtx.fill();
+              screenPins.push({ x: kp[0], y: kp[1], r: pr + 5, label: pin.label, visits: pin.visits });
+            }
+
+            gCtx.restore();
+
+            gCtx.beginPath();
+            gCtx.arc(gCx, gCy, gRad, 0, Math.PI * 2);
+            gCtx.strokeStyle = isDark ? 'rgba(222,176,117,0.25)' : 'rgba(140,45,56,0.22)';
+            gCtx.lineWidth = 1.1;
+            gCtx.stroke();
+
+            globeRaf = requestAnimationFrame(drawGlobe);
+          }
+
+          function ensureGlobeLoop() {
+            if (!globeRaf && globeVisible && stage && stage.classList.contains('is-globe')) {
+              globeRaf = requestAnimationFrame(drawGlobe);
+            }
+          }
+
+          globeCanvas.addEventListener('pointerdown', function(e) {
+            dragging = true;
+            targetLon = null;
+            targetLat = null;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (globeCanvas.setPointerCapture) globeCanvas.setPointerCapture(e.pointerId);
           });
+          globeCanvas.addEventListener('pointermove', function(e) {
+            if (dragging) {
+              var dx = e.clientX - lastX;
+              var dy = e.clientY - lastY;
+              lastX = e.clientX;
+              lastY = e.clientY;
+              velLon = dx * 0.0065;
+              velLat = dy * 0.0065;
+              rotLon += velLon;
+              rotLat = Math.max(-1.05, Math.min(1.05, rotLat + velLat));
+              hideTip();
+              return;
+            }
+            var r = globeCanvas.getBoundingClientRect();
+            var mx = e.clientX - r.left;
+            var my = e.clientY - r.top;
+            var hit = null;
+            for (var i = 0; i < screenPins.length; i++) {
+              var sp = screenPins[i];
+              if (Math.hypot(mx - sp.x, my - sp.y) <= sp.r) { hit = sp; break; }
+            }
+            if (hit) {
+              showTip(e, hit.label + ' \u00b7 ' + hit.visits.toLocaleString() + (hit.visits === 1 ? ' visit' : ' visits'));
+            } else {
+              hideTip();
+            }
+          });
+          globeCanvas.addEventListener('pointerup', function() { dragging = false; });
+          globeCanvas.addEventListener('pointercancel', function() { dragging = false; });
+          globeCanvas.addEventListener('pointerleave', function() { dragging = false; hideTip(); });
+
+          modeBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              if (btn.getAttribute('data-vmap-mode') === 'globe') {
+                setTimeout(function() { resizeGlobe(); ensureGlobeLoop(); }, 20);
+              }
+            });
+          });
+
+          if ('IntersectionObserver' in window) {
+            var gIo = new IntersectionObserver(function(entries) {
+              entries.forEach(function(en) {
+                globeVisible = en.isIntersecting;
+                if (globeVisible) { resizeGlobe(); ensureGlobeLoop(); }
+              });
+            }, { threshold: 0.02 });
+            gIo.observe(globeCanvas);
+          }
+          window.addEventListener('resize', resizeGlobe, { passive: true });
+          resizeGlobe();
+          ensureGlobeLoop();
         }
-      })
-      .catch(function() {});
+      }
+    }).catch(function() {});
   }
 })();
 </script>

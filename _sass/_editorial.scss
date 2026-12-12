@@ -78,6 +78,24 @@ body {
   100% { transform: translate3d(1.8%, -1.2%, 0) scale(1.015); }
 }
 
+body[data-hk-sky="dawn"] .ed-atmosphere {
+  background:
+    radial-gradient(ellipse 68% 42% at 68% 12%, rgba(235, 178, 128, 0.17), transparent 68%),
+    radial-gradient(ellipse 52% 36% at 20% 18%, rgba(196, 114, 122, 0.08), transparent 62%);
+}
+
+body[data-hk-sky="dusk"] .ed-atmosphere {
+  background:
+    radial-gradient(ellipse 68% 42% at 68% 12%, rgba(218, 148, 102, 0.17), transparent 68%),
+    radial-gradient(ellipse 52% 36% at 20% 18%, rgba(140, 45, 56, 0.095), transparent 62%);
+}
+
+body[data-hk-sky="night"] .ed-atmosphere {
+  background:
+    radial-gradient(ellipse 68% 42% at 68% 12%, rgba(186, 152, 118, 0.12), transparent 68%),
+    radial-gradient(ellipse 52% 36% at 20% 18%, rgba(124, 58, 86, 0.085), transparent 62%);
+}
+
 .ed-constellation {
   position: fixed;
   inset: 0;
@@ -841,14 +859,31 @@ h1::before,
 }
 
 .ed-sec-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.55rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--ed-rule-strong);
+}
+
+.ed-sec-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ed-rule-strong) 0%, var(--ed-rule) 100%);
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-reveal:not(.is-in) .ed-sec-header::after {
+  transform: scaleX(0);
 }
 
 .ed-sec-heading {
@@ -971,6 +1006,18 @@ h1::before,
   .ed-vmap-pin-halo,
   .ed-vmap-arc-flow {
     animation: none !important;
+  }
+
+  .ed-sig-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .ed-sig-seal,
+  .ed-sig-seal-txt {
+    opacity: 0.85 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .ed-constellation,
@@ -1098,6 +1145,13 @@ h1::before,
 .ed-pub-row {
   padding: 0 0 1.55rem 0;
   border-bottom: 1px solid var(--ed-rule);
+  transition: opacity 0.28s ease;
+}
+
+@media (hover: hover) {
+  .ed-pub-list:has(.ed-pub-row:hover) .ed-pub-row:not(:hover) {
+    opacity: 0.66;
+  }
 }
 
 .ed-pub-row.is-hidden {
@@ -1291,17 +1345,33 @@ h1::before,
 }
 
 .ed-bib-box {
-  display: none;
-  margin-top: 0.7rem;
-  background: var(--ed-bg-subtle);
-  border: 1px solid var(--ed-rule);
-  border-radius: 6px;
-  padding: 0.68rem 0.82rem;
-  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.28s ease;
 }
 
 .ed-bib-box.is-open {
-  display: block;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.7rem;
+}
+
+.ed-bib-inner {
+  overflow: hidden;
+  min-height: 0;
+  background: var(--ed-bg-subtle);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0 0.82rem;
+  position: relative;
+  transition: padding 0.3s ease, border-color 0.25s ease;
+}
+
+.ed-bib-box.is-open .ed-bib-inner {
+  padding: 0.68rem 0.82rem;
+  border-color: var(--ed-rule);
 }
 
 .ed-bib-pre {
@@ -1375,7 +1445,7 @@ h1::before,
 
 .ed-lb-frame img {
   max-width: 100%;
-  max-height: 78vh;
+  max-height: 76vh;
   width: auto;
   height: auto;
   align-self: center;
@@ -1383,6 +1453,48 @@ h1::before,
   padding: 12px;
   border-radius: 6px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+.ed-lb-frame img.is-swap {
+  opacity: 0.25;
+  transform: scale(0.985);
+}
+
+.ed-lb-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 248, 244, 0.24);
+  background: rgba(24, 21, 19, 0.68);
+  color: #faf8f4;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 105;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.ed-lb-nav:hover {
+  background: rgba(140, 45, 56, 0.88);
+  border-color: rgba(250, 248, 244, 0.48);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.ed-lb-nav--prev { left: 1.25rem; }
+.ed-lb-nav--next { right: 1.25rem; }
+
+.ed-lb-counter {
+  font-family: var(--ed-font-mono);
+  font-size: 0.68rem;
+  color: var(--ed-ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .ed-lb-cap {
@@ -1797,6 +1909,118 @@ h1::before,
   padding: 1.15rem 2rem 1.55rem !important;
 }
 
+.ed-footer__colophon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 0.55rem;
+}
+
+.ed-sig-svg {
+  width: 148px;
+  height: 28px;
+  color: var(--ed-ink-3);
+  overflow: visible;
+}
+
+.ed-sig-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-footer__colophon.is-in .ed-sig-stroke {
+  stroke-dashoffset: 0;
+}
+
+.ed-sig-seal,
+.ed-sig-seal-txt {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.8);
+  transition: opacity 0.45s ease 1.15s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.15s;
+}
+
+.ed-footer__colophon.is-in .ed-sig-seal,
+.ed-footer__colophon.is-in .ed-sig-seal-txt {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.ed-sig-seal-txt {
+  font-family: 'Noto Serif SC', "Songti SC", "STSong", serif;
+}
+
+/* Floating Circular Reading-Progress Back-to-Top Ring
+   ========================================================================== */
+
+.ed-float-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.65rem;
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ed-surface);
+  color: var(--ed-ink-2);
+  box-shadow: 0 6px 20px -8px rgba(26, 24, 22, 0.28);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+
+.ed-float-top.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ed-float-top:hover {
+  color: var(--ed-accent);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.ed-float-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ed-float-top__bg {
+  fill: none;
+  stroke: var(--ed-rule);
+  stroke-width: 1.6;
+}
+
+.ed-float-top__prog {
+  fill: none;
+  stroke: var(--ed-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 110;
+  stroke-dashoffset: 110;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.ed-float-top__arrow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--ed-font-mono);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
 .ed-footer__bar {
   display: flex;
   flex-wrap: wrap;
@@ -1904,10 +2128,88 @@ h1::before,
 .ed-vmap-stage {
   position: relative;
   border: 1px solid var(--ed-rule);
-  border-radius: 7px;
+  border-radius: 8px;
   background: #f4f0e6;
   padding: 0.65rem 0.5rem 0.45rem;
   overflow: hidden;
+}
+
+.ed-vmap-mode {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.7rem;
+  z-index: 8;
+  display: inline-flex;
+  padding: 0.16rem;
+  border-radius: 999px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  box-shadow: 0 2px 8px -4px rgba(26, 24, 22, 0.16);
+}
+
+.ed-vmap-mode-btn {
+  padding: 0.18rem 0.56rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--ed-font-mono);
+  font-size: 0.64rem;
+  color: var(--ed-ink-3);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.ed-vmap-mode-btn.is-active {
+  background: var(--ed-accent-soft);
+  color: var(--ed-accent);
+  font-weight: 500;
+}
+
+.ed-vmap-globe-wrap {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 396px;
+  align-items: center;
+  justify-content: center;
+}
+
+.ed-vmap-stage.is-globe .ed-vmap-globe-wrap {
+  display: flex;
+}
+
+.ed-vmap-stage.is-globe .ed-vmap-svg {
+  display: none;
+}
+
+.ed-globe-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.ed-globe-canvas:active {
+  cursor: grabbing;
+}
+
+.ed-globe-hint {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.55rem;
+  font-family: var(--ed-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--ed-ink-3);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.ed-vmap-graticule line {
+  stroke: rgba(28, 25, 23, 0.06);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 4;
 }
 
 .ed-vmap-svg {
@@ -2244,6 +2546,21 @@ h1::before,
     flex-direction: column;
     align-items: flex-start;
     gap: 0.35rem;
+  }
+
+  .ed-vmap-globe-wrap {
+    height: 310px;
+  }
+
+  .ed-float-top {
+    right: 1rem;
+    bottom: 1.15rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .ed-lb-nav {
+    display: none;
   }
 
   .ed-vmap-tiles {
@@ -2625,6 +2942,32 @@ h1::before,
     background: #1a1714;
   }
 
+  .ed-vmap-graticule line {
+    stroke: rgba(243, 239, 232, 0.06);
+  }
+
+  .ed-float-top {
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+  }
+
+  body[data-hk-sky="dawn"] .ed-atmosphere {
+    background:
+      radial-gradient(ellipse 68% 42% at 68% 12%, rgba(232, 168, 124, 0.11), transparent 68%),
+      radial-gradient(ellipse 52% 36% at 20% 18%, rgba(224, 122, 134, 0.09), transparent 62%);
+  }
+
+  body[data-hk-sky="dusk"] .ed-atmosphere {
+    background:
+      radial-gradient(ellipse 68% 42% at 68% 12%, rgba(226, 146, 100, 0.12), transparent 68%),
+      radial-gradient(ellipse 52% 36% at 20% 18%, rgba(224, 122, 134, 0.11), transparent 62%);
+  }
+
+  body[data-hk-sky="night"] .ed-atmosphere {
+    background:
+      radial-gradient(ellipse 68% 42% at 68% 12%, rgba(196, 162, 126, 0.085), transparent 68%),
+      radial-gradient(ellipse 52% 36% at 20% 18%, rgba(180, 96, 136, 0.095), transparent 62%);
+  }
+
   .ed-map-country {
     fill: #2c2722;
     stroke: #171412;
@@ -2708,6 +3051,8 @@ h1::before,
   .ed-bib-copy,
   .ed-vmap-tip,
   .ed-top-btn,
+  .ed-float-top,
+  .ed-vmap-mode,
   .ed-cmd-btn,
   .ed-cmd-overlay,
   .ed-lightbox {

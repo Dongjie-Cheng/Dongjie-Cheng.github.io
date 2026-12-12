@@ -85,6 +85,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@article{cheng2026coworld,
   title={CoWorld Reasoner: Agentic Multimodal Reasoning with the Evolving Video World Model-Driven Harness},
@@ -92,6 +93,7 @@ redirect_from:
   journal={arXiv preprint arXiv:2610.21910},
   year={2026}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -109,6 +111,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@inproceedings{cheng2026omnir1,
   title={Omni-R1: Towards the Unified Generative Paradigm for Multimodal Reasoning},
@@ -116,6 +119,7 @@ redirect_from:
   booktitle={Findings of ACL},
   year={2026}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -133,6 +137,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@inproceedings{zhou2024calibrated,
   title={Calibrated Self-Rewarding Vision Language Models},
@@ -140,6 +145,7 @@ redirect_from:
   booktitle={NeurIPS},
   year={2024}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -156,6 +162,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@article{qin2024evaluating,
   title={Evaluating Hallucination in Text-to-Image Diffusion Models with Scene-Graph based Question-Answering Agent},
@@ -163,6 +170,7 @@ redirect_from:
   journal={arXiv preprint arXiv:2412.05722},
   year={2024}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -183,6 +191,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@inproceedings{cheng2027aromni,
   title={AR-Omni: A Unified Autoregressive Model for Any-to-Any Generation},
@@ -190,6 +199,7 @@ redirect_from:
   booktitle={AAAI},
   year={2027}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -207,6 +217,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@article{jiang2024tvsam,
   title={TV-SAM: Increasing Zero-Shot Segmentation Performance on Multimodal Medical Images Using GPT-4 Generated Descriptive Prompts Without Human Annotation},
@@ -214,6 +225,7 @@ redirect_from:
   journal={Big Data Mining and Analytics},
   year={2024}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
@@ -230,6 +242,7 @@ redirect_from:
         <button type="button" class="ed-action-link ed-bib-toggle">BibTeX</button>
       </div>
       <div class="ed-bib-box">
+        <div class="ed-bib-inner">
         <button type="button" class="ed-bib-copy">Copy</button>
         <pre class="ed-bib-pre">@article{cheng2023sam,
   title={SAM on Medical Images: A Comprehensive Study on Three Prompt Modes},
@@ -237,6 +250,7 @@ redirect_from:
   journal={arXiv preprint arXiv:2305.00035},
   year={2023}
 }</pre>
+        </div>
       </div>
     </div>
   </div>
