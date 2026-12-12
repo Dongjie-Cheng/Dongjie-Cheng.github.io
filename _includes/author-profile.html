@@ -21,7 +21,7 @@
       {% if author.bio or author.department %}
         <p class="ed-profile__role" itemprop="description">
           {% if author.bio %}{{ author.bio }}{% endif %}
-          {% if author.bio and author.department %}<br class="ed-br-desktop"><span class="ed-dot-mobile"> · </span>{% endif %}
+          {% if author.bio and author.department %}<br>{% endif %}
           {% if author.department %}{{ author.department }}{% endif %}
         </p>
       {% endif %}

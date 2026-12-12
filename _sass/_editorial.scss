@@ -505,10 +505,6 @@ h1::before,
   flex-shrink: 0;
 }
 
-.ed-dot-mobile {
-  display: none;
-}
-
 .ed-contact-list {
   margin-top: 0.82rem;
   padding-top: 0.72rem;
@@ -1895,14 +1891,6 @@ h1::before,
 
   .ed-profile__time {
     justify-content: flex-start;
-  }
-
-  .ed-br-desktop {
-    display: none;
-  }
-
-  .ed-dot-mobile {
-    display: inline;
   }
 
   .ed-toc {
