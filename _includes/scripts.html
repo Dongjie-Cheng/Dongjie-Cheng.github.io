@@ -1,5 +1,7 @@
 <script>
 (function() {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   var menuBtn = document.getElementById('ed-menu-toggle');
   var navLinks = document.getElementById('ed-nav-links');
   function closeMenu() {
@@ -19,6 +21,78 @@
     });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeMenu();
+    });
+  }
+
+  var twEl = document.getElementById('ed-typewriter');
+  if (twEl && !reduceMotion) {
+    var twPhrases = [
+      'Multimodal AI \u00b7 PolyU \u00b7 Hong Kong',
+      'Building Multimodal Agents & World Models',
+      'Exploring Unified Any-to-Any Generation',
+      'Kowloon \u00b7 Hong Kong \u00b7 Open to Collaborations'
+    ];
+    var twIdx = 0;
+    var twPos = twPhrases[0].length;
+    var twErasing = true;
+    function twTick() {
+      var target = twPhrases[twIdx];
+      if (twErasing) {
+        twPos -= 1;
+        twEl.textContent = target.slice(0, twPos);
+        if (twPos <= 0) {
+          twErasing = false;
+          twIdx = (twIdx + 1) % twPhrases.length;
+          setTimeout(twTick, 360);
+        } else {
+          setTimeout(twTick, 24);
+        }
+      } else {
+        twPos += 1;
+        twEl.textContent = target.slice(0, twPos);
+        if (twPos >= target.length) {
+          twErasing = true;
+          setTimeout(twTick, 3200);
+        } else {
+          setTimeout(twTick, 48 + Math.floor(Math.random() * 24));
+        }
+      }
+    }
+    setTimeout(twTick, 3000);
+  }
+
+  var glowEl = document.getElementById('ed-cursor-glow');
+  if (glowEl && !reduceMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    var gx = -500;
+    var gy = -500;
+    var tx = -500;
+    var ty = -500;
+    var glowOn = false;
+    var glowRaf = null;
+    function stepGlow() {
+      gx += (tx - gx) * 0.09;
+      gy += (ty - gy) * 0.09;
+      glowEl.style.transform = 'translate3d(' + (gx - 220).toFixed(1) + 'px,' + (gy - 220).toFixed(1) + 'px,0)';
+      if (Math.abs(tx - gx) > 0.4 || Math.abs(ty - gy) > 0.4) {
+        glowRaf = requestAnimationFrame(stepGlow);
+      } else {
+        glowRaf = null;
+      }
+    }
+    document.addEventListener('mousemove', function(e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!glowOn) {
+        gx = tx;
+        gy = ty;
+        glowOn = true;
+        glowEl.classList.add('is-active');
+      }
+      if (!glowRaf) glowRaf = requestAnimationFrame(stepGlow);
+    }, { passive: true });
+    document.addEventListener('mouseleave', function() {
+      glowOn = false;
+      glowEl.classList.remove('is-active');
     });
   }
 
@@ -93,6 +167,13 @@
     var allCards = Array.prototype.slice.call(document.querySelectorAll('.ed-pub-row')).sort(function(a, b) {
       return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
     });
+    function animateCard(card, idx) {
+      card.classList.remove('is-hidden', 'is-entering');
+      if (reduceMotion) return;
+      card.style.animationDelay = (idx * 45) + 'ms';
+      void card.offsetWidth;
+      card.classList.add('is-entering');
+    }
     filterBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         filterBtns.forEach(function(b) { b.classList.remove('is-active'); });
@@ -101,13 +182,13 @@
         colLeft.innerHTML = '';
         colRight.innerHTML = '';
         if (cat === 'all') {
-          allCards.forEach(function(card) {
-            card.classList.remove('is-hidden');
+          allCards.forEach(function(card, idx) {
             if (card.getAttribute('data-default-col') === 'left') {
               colLeft.appendChild(card);
             } else {
               colRight.appendChild(card);
             }
+            animateCard(card, idx);
           });
           if (pubColophon) {
             pubColophon.classList.remove('is-hidden');
@@ -118,12 +199,12 @@
             return c.getAttribute('data-cat') === cat;
           });
           matched.forEach(function(card, idx) {
-            card.classList.remove('is-hidden');
             if (idx % 2 === 0) {
               colLeft.appendChild(card);
             } else {
               colRight.appendChild(card);
             }
+            animateCard(card, idx);
           });
           if (pubColophon) {
             pubColophon.classList.add('is-hidden');
@@ -225,6 +306,25 @@
     });
   }
 
+  function animateCount(el, targetNum, duration) {
+    if (!el || !targetNum) return;
+    if (reduceMotion) {
+      el.textContent = Number(targetNum).toLocaleString();
+      return;
+    }
+    var startTs = null;
+    var fromVal = Math.floor(targetNum * 0.65);
+    function step(ts) {
+      if (!startTs) startTs = ts;
+      var p = Math.min(1, (ts - startTs) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(fromVal + (targetNum - fromVal) * eased);
+      el.textContent = val.toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.ed-reveal'));
   function revealVisible() {
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
@@ -307,6 +407,19 @@
     var pinsG = document.getElementById('ed-vmap-pins');
     var tip = document.getElementById('ed-vmap-tip');
     var regionsBox = document.getElementById('ed-vmap-regions');
+    var vmapTargets = { pv: 0, vis: 0, cnt: 0 };
+    var vmapCounted = false;
+
+    function runVmapCounts() {
+      if (vmapCounted) return;
+      vmapCounted = true;
+      var pvEl = vmap.querySelector('[data-vmap-pv]');
+      var visEl = vmap.querySelector('[data-vmap-vis]');
+      var cntEl = vmap.querySelector('[data-vmap-cnt]');
+      if (vmapTargets.pv) animateCount(pvEl, vmapTargets.pv, 850);
+      if (vmapTargets.vis) animateCount(visEl, vmapTargets.vis, 850);
+      if (vmapTargets.cnt) animateCount(cntEl, vmapTargets.cnt, 700);
+    }
 
     function showTip(evt, text) {
       if (!tip || !stage) return;
@@ -329,9 +442,24 @@
         var pvEl = vmap.querySelector('[data-vmap-pv]');
         var visEl = vmap.querySelector('[data-vmap-vis]');
         var cntEl = vmap.querySelector('[data-vmap-cnt]');
-        if (pvEl && data.pageviews) pvEl.textContent = Number(data.pageviews).toLocaleString();
-        if (visEl && data.visits) visEl.textContent = Number(data.visits).toLocaleString();
-        if (cntEl && data.countries_count) cntEl.textContent = String(data.countries_count);
+        vmapTargets.pv = Number(data.pageviews) || 0;
+        vmapTargets.vis = Number(data.visits) || 0;
+        vmapTargets.cnt = Number(data.countries_count) || 0;
+        if (pvEl && vmapTargets.pv) pvEl.textContent = vmapTargets.pv.toLocaleString();
+        if (visEl && vmapTargets.vis) visEl.textContent = vmapTargets.vis.toLocaleString();
+        if (cntEl && vmapTargets.cnt) cntEl.textContent = String(vmapTargets.cnt);
+
+        if ('IntersectionObserver' in window) {
+          var vIo = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              if (en.isIntersecting) {
+                runVmapCounts();
+                vIo.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          vIo.observe(vmap);
+        }
 
         var cMap = {};
         (data.countries || []).forEach(function(c) {
@@ -383,6 +511,7 @@
 
         if (pinsG && data.points) {
           var svgNS = 'http://www.w3.org/2000/svg';
+          var haloIdx = 0;
           data.points.forEach(function(pt) {
             var lat = Math.max(-58, Math.min(84, Number(pt.lat)));
             var lon = Number(pt.lon);
@@ -397,6 +526,8 @@
               halo.setAttribute('cy', cy);
               halo.setAttribute('r', (r + 4.2).toFixed(1));
               halo.setAttribute('class', 'ed-vmap-pin-halo');
+              halo.style.animationDelay = ((haloIdx % 7) * 0.48).toFixed(2) + 's';
+              haloIdx += 1;
               pinsG.appendChild(halo);
             }
 

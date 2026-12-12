@@ -10,7 +10,7 @@ redirect_from:
 <section id="about" class="ed-section ed-bio">
   <div class="ed-eyebrow">
     <span class="ed-pulse-dot" aria-hidden="true"></span>
-    <span>Multimodal AI · PolyU · Hong Kong</span>
+    <span id="ed-typewriter" class="ed-typewriter">Multimodal AI · PolyU · Hong Kong</span><span class="ed-caret" aria-hidden="true"></span>
   </div>
   <p>I’m <strong>Dongjie Cheng</strong>, a PhD student in the Department of Computing at <strong>The Hong Kong Polytechnic University (PolyU)</strong>, advised by <a href="https://www4.comp.polyu.edu.hk/~cswjli/" target="_blank" rel="noopener noreferrer" class="ed-accent-link">Prof. Wenjie Li</a> and <a href="https://liyongqi67.github.io/" target="_blank" rel="noopener noreferrer" class="ed-accent-link">Prof. Yongqi Li</a>. I received my B.Eng. in Artificial Intelligence from <strong>Sichuan University</strong>.</p>
   <p>My research interests lie in <strong>Multimodal Agent &amp; Coding, Multimodal Large Language Models, and Unified Multimodal Models.</strong> I always maintain an open mind and am willing to learn new things.</p>
