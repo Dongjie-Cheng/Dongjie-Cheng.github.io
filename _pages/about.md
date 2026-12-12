@@ -345,11 +345,11 @@ redirect_from:
   <div class="ed-interest-list">
   <div class="ed-interest-row">
     <span class="ed-interest-label">Piano</span>
-    <span class="ed-interest-val">Amateur Level 10, Shanghai Conservatory of Music</span>
+    <span class="ed-interest-val">Level 10, Shanghai Conservatory of Music</span>
   </div>
   <div class="ed-interest-row">
     <span class="ed-interest-label">Sketch</span>
-    <span class="ed-interest-val">Sketch &amp; Quick Sketch (Amateur Level 4 &amp; 6)</span>
+    <span class="ed-interest-val">Quick Sketch (Level 4 &amp; 6)</span>
   </div>
   <div class="ed-interest-row">
     <span class="ed-interest-label">Sports</span>
