@@ -589,27 +589,25 @@
       var venueEl = card.querySelector('.ed-plaque, .ed-preprint-tag');
       var titleEl = card.querySelector('.ed-pub-title');
       var linkEl = card.querySelector('a.ed-action-link');
-      function applyData() {
-        lbImg.src = img.src;
-        lbImg.alt = img.alt || '';
-        lbVenue.textContent = venueEl ? venueEl.textContent.trim().split('\u00b7')[0].trim() : '';
-        lbTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
-        lbCounter.textContent = (curLbIdx + 1) + ' / ' + figs.length;
-        if (linkEl) {
-          lbLink.href = linkEl.href;
-          lbLink.style.display = 'inline';
-        } else {
-          lbLink.style.display = 'none';
-        }
+      lbVenue.textContent = venueEl ? venueEl.textContent.trim().split('\u00b7')[0].trim() : '';
+      lbTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+      lbCounter.textContent = (curLbIdx + 1) + ' / ' + figs.length;
+      if (linkEl) {
+        lbLink.href = linkEl.href;
+        lbLink.style.display = 'inline';
+      } else {
+        lbLink.style.display = 'none';
       }
       if (animate && !reduceMotion) {
         lbImg.classList.add('is-swap');
         setTimeout(function() {
-          applyData();
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
           lbImg.classList.remove('is-swap');
-        }, 120);
+        }, 90);
       } else {
-        applyData();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
       }
     }
 
@@ -894,7 +892,8 @@
     var globeFocusFn = null;
 
     modeBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
         var m = btn.getAttribute('data-vmap-mode');
         modeBtns.forEach(function(b) {
           var on = b === btn;
@@ -1381,6 +1380,16 @@
               gCtx.fillStyle = isDark ? '#ffd0d5' : '#8c2d38';
               gCtx.fill();
               screenPins.push({ x: kp[0], y: kp[1], r: pr + 5, label: pin.label, visits: pin.visits });
+            }
+
+            var hkP = proj(hkVec);
+            if (hkP[2] > 0.04) {
+              var hkRing = 6 + 3.5 * Math.sin((ts || 0) * 0.003);
+              gCtx.beginPath();
+              gCtx.arc(hkP[0], hkP[1], hkRing, 0, Math.PI * 2);
+              gCtx.strokeStyle = isDark ? 'rgba(245,207,150,0.65)' : 'rgba(196,147,84,0.72)';
+              gCtx.lineWidth = 1.2;
+              gCtx.stroke();
             }
 
             gCtx.restore();
