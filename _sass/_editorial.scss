@@ -1443,22 +1443,58 @@ h1::before,
   to { opacity: 1; transform: scale(1); }
 }
 
-.ed-lb-frame img {
-  max-width: 100%;
-  max-height: 76vh;
-  width: auto;
-  height: auto;
-  align-self: center;
+.ed-lb-stage {
+  overflow: hidden;
+  border-radius: 6px;
   background: #ffffff;
   padding: 12px;
-  border-radius: 6px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  transition: opacity 0.2s ease, transform 0.22s ease;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ed-lb-frame img {
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  display: block;
+  background: transparent;
+  padding: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  cursor: zoom-in;
+  transform-origin: 50% 50%;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-lb-frame img.is-zoomed {
+  transform: scale(1.85);
+  cursor: zoom-out;
 }
 
 .ed-lb-frame img.is-swap {
   opacity: 0.25;
   transform: scale(0.985);
+}
+
+.ed-lb-zoom-hint {
+  font-family: var(--ed-font-mono);
+  font-size: 0.65rem;
+  color: var(--ed-ink-3);
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--ed-rule);
+  background: var(--ed-bg-subtle);
+  cursor: pointer;
+}
+
+.ed-lb-zoom-hint.is-on {
+  color: var(--ed-accent);
+  border-color: var(--ed-accent-border);
+  background: var(--ed-accent-soft);
 }
 
 .ed-lb-nav {
@@ -2611,6 +2647,83 @@ h1::before,
   }
 }
 
+/* News Paper Hover Preview Card (Wikipedia / Gwern-inspired)
+   ========================================================================== */
+
+.ed-hovercard {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  width: 304px;
+  padding: 0.65rem;
+  border-radius: 9px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule-strong);
+  box-shadow: 0 18px 44px -14px rgba(26, 24, 22, 0.26), 0 0 0 1px rgba(196, 147, 84, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-hovercard.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ed-hovercard__fig {
+  background: var(--ed-img-bg);
+  border: 1px solid var(--ed-img-frame);
+  border-radius: 5px;
+  padding: 4px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.ed-hovercard__fig img {
+  width: 100%;
+  max-height: 118px;
+  object-fit: contain;
+  display: block;
+}
+
+.ed-hovercard__venue {
+  display: inline-block;
+  font-family: var(--ed-font-mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ed-accent);
+  background: var(--ed-accent-soft);
+  border: 1px solid var(--ed-accent-border);
+  border-radius: 4px;
+  padding: 0.06rem 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.ed-hovercard__title {
+  font-family: var(--ed-font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ed-ink);
+  margin: 0 0 0.25rem;
+}
+
+.ed-hovercard__desc {
+  font-family: var(--ed-font-body);
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: var(--ed-ink-3);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Frosted Glass Command Palette (⌘K / Ctrl+K)
    ========================================================================== */
 
@@ -2881,8 +2994,16 @@ h1::before,
     background: rgba(10, 9, 8, 0.88);
   }
 
-  .ed-lb-frame img {
+  .ed-lb-stage {
     background: #f5f2eb;
+  }
+
+  .ed-lb-frame img {
+    background: transparent;
+  }
+
+  .ed-hovercard {
+    box-shadow: 0 20px 52px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(222, 176, 117, 0.16);
   }
 
   .ed-lb-cap {
@@ -3055,6 +3176,7 @@ h1::before,
   .ed-vmap-mode,
   .ed-cmd-btn,
   .ed-cmd-overlay,
+  .ed-hovercard,
   .ed-lightbox {
     display: none !important;
   }

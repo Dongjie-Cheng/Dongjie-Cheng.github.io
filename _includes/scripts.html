@@ -521,6 +521,55 @@
     });
   });
 
+  var newsPaperLinks = document.querySelectorAll('#news a[data-paper]');
+  if (newsPaperLinks.length && canHover) {
+    var hCard = document.createElement('div');
+    hCard.className = 'ed-hovercard';
+    hCard.setAttribute('aria-hidden', 'true');
+    hCard.innerHTML = '<div class="ed-hovercard__fig"><img alt=""></div><span class="ed-hovercard__venue"></span><div class="ed-hovercard__title"></div><p class="ed-hovercard__desc"></p>';
+    document.body.appendChild(hCard);
+    var hImg = hCard.querySelector('img');
+    var hVenue = hCard.querySelector('.ed-hovercard__venue');
+    var hTitle = hCard.querySelector('.ed-hovercard__title');
+    var hDesc = hCard.querySelector('.ed-hovercard__desc');
+    var hHideTimer = null;
+
+    newsPaperLinks.forEach(function(link) {
+      link.addEventListener('mouseenter', function() {
+        var pid = link.getAttribute('data-paper');
+        var card = document.querySelector('.ed-pub-row[data-paper-id="' + pid + '"]');
+        if (!card) return;
+        if (hHideTimer) clearTimeout(hHideTimer);
+        var imgEl = card.querySelector('.ed-pub-figure img');
+        var vEl = card.querySelector('.ed-plaque, .ed-preprint-tag');
+        var tEl = card.querySelector('.ed-pub-title');
+        var dEl = card.querySelector('.ed-pub-desc');
+        if (imgEl) hImg.src = imgEl.src;
+        hVenue.textContent = vEl ? vEl.textContent.trim().split('\u00b7')[0].trim() : '';
+        hTitle.textContent = tEl ? tEl.textContent.trim() : '';
+        hDesc.textContent = dEl ? dEl.textContent.trim() : '';
+
+        var r = link.getBoundingClientRect();
+        var cardW = 304;
+        var cardH = 248;
+        var left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
+        var top = r.top - cardH - 12;
+        if (top < 68) top = r.bottom + 12;
+        hCard.style.left = left.toFixed(0) + 'px';
+        hCard.style.top = top.toFixed(0) + 'px';
+        hCard.classList.add('is-show');
+      });
+      link.addEventListener('mouseleave', function() {
+        hHideTimer = setTimeout(function() {
+          hCard.classList.remove('is-show');
+        }, 90);
+      });
+    });
+    window.addEventListener('scroll', function() {
+      hCard.classList.remove('is-show');
+    }, { passive: true });
+  }
+
   var figs = Array.prototype.slice.call(document.querySelectorAll('.ed-pub-figure')).sort(function(a, b) {
     var ca = a.closest('.ed-pub-row');
     var cb = b.closest('.ed-pub-row');
@@ -544,7 +593,10 @@
     nextBtn.textContent = '\u2192';
     var frame = document.createElement('div');
     frame.className = 'ed-lb-frame';
+    var lbStage = document.createElement('div');
+    lbStage.className = 'ed-lb-stage';
     var lbImg = document.createElement('img');
+    lbStage.appendChild(lbImg);
     var cap = document.createElement('div');
     cap.className = 'ed-lb-cap';
     var capLeft = document.createElement('div');
@@ -559,6 +611,10 @@
     capRight.className = 'ed-lb-cap-right';
     var lbCounter = document.createElement('span');
     lbCounter.className = 'ed-lb-counter';
+    var lbZoomBtn = document.createElement('span');
+    lbZoomBtn.className = 'ed-lb-zoom-hint';
+    lbZoomBtn.textContent = '1.8\u00d7';
+    lbZoomBtn.title = 'Click figure to zoom in/out';
     var lbLink = document.createElement('a');
     lbLink.className = 'ed-lb-link';
     lbLink.target = '_blank';
@@ -568,11 +624,12 @@
     lbEsc.className = 'ed-lb-esc';
     lbEsc.textContent = 'ESC';
     capRight.appendChild(lbCounter);
+    capRight.appendChild(lbZoomBtn);
     capRight.appendChild(lbLink);
     capRight.appendChild(lbEsc);
     cap.appendChild(capLeft);
     cap.appendChild(capRight);
-    frame.appendChild(lbImg);
+    frame.appendChild(lbStage);
     frame.appendChild(cap);
     lb.appendChild(prevBtn);
     lb.appendChild(frame);
@@ -580,7 +637,56 @@
     document.body.appendChild(lb);
 
     var curLbIdx = 0;
+    var lbZoomed = false;
+    function resetLbZoom() {
+      lbZoomed = false;
+      lbImg.classList.remove('is-zoomed');
+      lbImg.style.transformOrigin = '50% 50%';
+      lbZoomBtn.classList.remove('is-on');
+      lbZoomBtn.textContent = '1.8\u00d7';
+    }
+    function toggleLbZoom(e) {
+      lbZoomed = !lbZoomed;
+      if (lbZoomed && e && e.clientX) {
+        var r = lbStage.getBoundingClientRect();
+        var ox = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+        var oy = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+        lbImg.style.transformOrigin = ox.toFixed(1) + '% ' + oy.toFixed(1) + '%';
+      } else {
+        lbImg.style.transformOrigin = '50% 50%';
+      }
+      lbImg.classList.toggle('is-zoomed', lbZoomed);
+      lbZoomBtn.classList.toggle('is-on', lbZoomed);
+      lbZoomBtn.textContent = lbZoomed ? '1\u00d7' : '1.8\u00d7';
+    }
+    lbImg.addEventListener('click', toggleLbZoom);
+    lbZoomBtn.addEventListener('click', function() { toggleLbZoom(null); });
+    lbStage.addEventListener('mousemove', function(e) {
+      if (!lbZoomed) return;
+      var r = lbStage.getBoundingClientRect();
+      var ox = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      var oy = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      lbImg.style.transformOrigin = ox.toFixed(1) + '% ' + oy.toFixed(1) + '%';
+    }, { passive: true });
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+    lb.addEventListener('touchstart', function(e) {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function(e) {
+      if (lbZoomed || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        showLbIndex(dx < 0 ? curLbIdx + 1 : curLbIdx - 1, true);
+      }
+    }, { passive: true });
+
     function showLbIndex(idx, animate) {
+      resetLbZoom();
       curLbIdx = (idx + figs.length) % figs.length;
       var fig = figs[curLbIdx];
       var img = fig.querySelector('img');
@@ -611,7 +717,7 @@
       }
     }
 
-    function closeLb() { lb.classList.remove('is-open'); }
+    function closeLb() { resetLbZoom(); lb.classList.remove('is-open'); }
     frame.addEventListener('click', function(e) { e.stopPropagation(); });
     prevBtn.addEventListener('click', function(e) { e.stopPropagation(); showLbIndex(curLbIdx - 1, true); });
     nextBtn.addEventListener('click', function(e) { e.stopPropagation(); showLbIndex(curLbIdx + 1, true); });
@@ -1141,6 +1247,44 @@
           });
 
           var hkVec = toVec(114.17, 22.3);
+          var cityLabels = [
+            { name: 'Hong Kong', v: hkVec, home: true },
+            { name: 'US', v: toVec(-97.8, 38.5) },
+            { name: 'London', v: toVec(-0.12, 51.5) },
+            { name: 'Sydney', v: toVec(151.2, -33.86) },
+            { name: 'Singapore', v: toVec(103.8, 1.35) },
+            { name: 'Tokyo', v: toVec(139.7, 35.7) }
+          ];
+
+          var termCanvas = document.createElement('canvas');
+          termCanvas.width = 56;
+          termCanvas.height = 56;
+          var termCtx = termCanvas.getContext('2d');
+          var termImg = termCtx ? termCtx.createImageData(56, 56) : null;
+
+          function getSunVec() {
+            var nowU = new Date();
+            var startY = new Date(Date.UTC(nowU.getUTCFullYear(), 0, 0));
+            var doy = (nowU - startY) / 86400000;
+            var decl = -23.44 * Math.cos((2 * Math.PI / 365) * (doy + 10));
+            var utcHrs = nowU.getUTCHours() + nowU.getUTCMinutes() / 60;
+            var sunLon = (12 - utcHrs) * 15;
+            return toVec(sunLon, decl);
+          }
+          var sunWorld = getSunVec();
+          setInterval(function() { sunWorld = getSunVec(); }, 60000);
+
+          function rotVec(v) {
+            var cosLo = Math.cos(rotLon);
+            var sinLo = Math.sin(rotLon);
+            var cosLa = Math.cos(rotLat);
+            var sinLa = Math.sin(rotLat);
+            var x1 = v[0] * cosLo + v[2] * sinLo;
+            var z1 = -v[0] * sinLo + v[2] * cosLo;
+            var y2 = v[1] * cosLa - z1 * sinLa;
+            var z2 = v[1] * sinLa + z1 * cosLa;
+            return [x1, y2, z2];
+          }
           var arcBaked = hubs.map(function(h, idx) {
             var v2 = toVec(h.lon, h.lat);
             var dot = Math.max(-0.999, Math.min(0.999, hkVec[0]*v2[0] + hkVec[1]*v2[1] + hkVec[2]*v2[2]));
@@ -1329,6 +1473,42 @@
               }
             }
 
+            var sunView = rotVec(sunWorld);
+            if (termCtx && termImg) {
+              var td = termImg.data;
+              var tSize = 56;
+              var tHalf = tSize / 2;
+              for (var ty = 0; ty < tSize; ty++) {
+                var ny = -(ty + 0.5 - tHalf) / tHalf;
+                for (var tx = 0; tx < tSize; tx++) {
+                  var nx = (tx + 0.5 - tHalf) / tHalf;
+                  var rr = nx * nx + ny * ny;
+                  var off = (ty * tSize + tx) * 4;
+                  if (rr > 1) {
+                    td[off + 3] = 0;
+                    continue;
+                  }
+                  var nz = Math.sqrt(1 - rr);
+                  var ndot = nx * sunView[0] + ny * sunView[1] + nz * sunView[2];
+                  if (ndot < 0) {
+                    var nightAmt = Math.min(1, (-ndot) * 1.45);
+                    td[off] = isDark ? 8 : 26;
+                    td[off + 1] = isDark ? 6 : 22;
+                    td[off + 2] = isDark ? 12 : 30;
+                    td[off + 3] = Math.round(nightAmt * (isDark ? 112 : 52));
+                  } else {
+                    var dayAmt = Math.min(1, ndot * 1.2);
+                    td[off] = 255;
+                    td[off + 1] = 240;
+                    td[off + 2] = 205;
+                    td[off + 3] = Math.round(dayAmt * (isDark ? 24 : 34));
+                  }
+                }
+              }
+              termCtx.putImageData(termImg, 0, 0);
+              gCtx.drawImage(termCanvas, gCx - gRad, gCy - gRad, gRad * 2, gRad * 2);
+            }
+
             var tCycle = ((ts || 0) * 0.00022) % 1;
             for (var ai = 0; ai < arcBaked.length; ai++) {
               var arc = arcBaked[ai];
@@ -1367,19 +1547,37 @@
               var pin = pinBaked[ki];
               var kp = proj(pin.v);
               if (kp[2] <= 0.04) continue;
+              var pinNight = (pin.v[0] * sunWorld[0] + pin.v[1] * sunWorld[1] + pin.v[2] * sunWorld[2]) < 0;
               var pr = pin.visits >= 80 ? 4.2 : (pin.visits >= 25 ? 3.3 : (pin.visits >= 8 ? 2.6 : 1.9));
-              if (pin.visits >= 20) {
+              if (pin.visits >= 20 || pinNight) {
                 var pulse = 1 + 0.35 * Math.sin((ts || 0) * 0.0025 + ki);
                 gCtx.beginPath();
-                gCtx.arc(kp[0], kp[1], pr + 3.2 * pulse, 0, Math.PI * 2);
-                gCtx.fillStyle = isDark ? 'rgba(242,154,164,0.26)' : 'rgba(140,45,56,0.20)';
+                gCtx.arc(kp[0], kp[1], pr + (pinNight ? 2.6 : 3.2) * pulse, 0, Math.PI * 2);
+                gCtx.fillStyle = pinNight
+                  ? (isDark ? 'rgba(245,207,150,0.34)' : 'rgba(196,147,84,0.28)')
+                  : (isDark ? 'rgba(242,154,164,0.26)' : 'rgba(140,45,56,0.20)');
                 gCtx.fill();
               }
               gCtx.beginPath();
               gCtx.arc(kp[0], kp[1], pr, 0, Math.PI * 2);
-              gCtx.fillStyle = isDark ? '#ffd0d5' : '#8c2d38';
+              gCtx.fillStyle = pinNight
+                ? (isDark ? '#f8dfb4' : '#b88644')
+                : (isDark ? '#ffd0d5' : '#8c2d38');
               gCtx.fill();
               screenPins.push({ x: kp[0], y: kp[1], r: pr + 5, label: pin.label, visits: pin.visits });
+            }
+
+            gCtx.font = '500 9.5px "JetBrains Mono", ui-monospace, monospace';
+            gCtx.textBaseline = 'middle';
+            for (var li = 0; li < cityLabels.length; li++) {
+              var cl = cityLabels[li];
+              var lp = proj(cl.v);
+              if (lp[2] <= 0.50) continue;
+              var lAlpha = Math.min(1, (lp[2] - 0.50) / 0.32) * (cl.home ? 0.92 : 0.72);
+              gCtx.fillStyle = cl.home
+                ? (isDark ? 'rgba(245,207,150,' + lAlpha.toFixed(2) + ')' : 'rgba(140,45,56,' + lAlpha.toFixed(2) + ')')
+                : (isDark ? 'rgba(243,239,232,' + lAlpha.toFixed(2) + ')' : 'rgba(47,43,39,' + lAlpha.toFixed(2) + ')');
+              gCtx.fillText(cl.name, lp[0] + (cl.home ? 10 : 7), lp[1]);
             }
 
             var hkP = proj(hkVec);

@@ -23,11 +23,11 @@ redirect_from:
   <div class="ed-news-list">
   <div class="ed-news-row">
     <span class="ed-news-date ed-news-date--latest">2026.11</span>
-    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.17761" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>AR-Omni</em></a> was accepted by <strong>AAAI 2027</strong>.</p>
+    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.17761" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="ar-omni"><em>AR-Omni</em></a> was accepted by <strong>AAAI 2027</strong>.</p>
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2026.04</span>
-    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.09536" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>Omni-R1</em></a> was accepted by <strong>ACL 2026 Findings</strong>.</p>
+    <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.09536" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="omni-r1"><em>Omni-R1</em></a> was accepted by <strong>ACL 2026 Findings</strong>.</p>
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2025.03</span>
@@ -39,15 +39,15 @@ redirect_from:
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2024.09</span>
-    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2405.14622" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>CSR</em></a> was accepted by <strong>NeurIPS 2024</strong>.</p>
+    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2405.14622" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="csr"><em>CSR</em></a> was accepted by <strong>NeurIPS 2024</strong>.</p>
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2024.08</span>
-    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2402.15759" target="_blank" rel="noopener noreferrer" class="ed-u-link"><em>TV-SAM</em></a> was accepted by <strong>Big Data Mining and Analytics</strong> (中科院1区TOP).</p>
+    <p class="ed-news-text"><a href="https://arxiv.org/pdf/2402.15759" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="tv-sam"><em>TV-SAM</em></a> was accepted by <strong>Big Data Mining and Analytics</strong> (中科院1区TOP).</p>
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2024.07</span>
-    <p class="ed-news-text"><a href="https://openreview.net/forum?id=B7sj10tXbL" target="_blank" rel="noopener noreferrer" class="ed-u-link">The short version of <em>CSR</em></a> was presented in <strong>ICML 2024 FM-Wild Workshop</strong>.</p>
+    <p class="ed-news-text"><a href="https://openreview.net/forum?id=B7sj10tXbL" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="csr">The short version of <em>CSR</em></a> was presented in <strong>ICML 2024 FM-Wild Workshop</strong>.</p>
   </div>
   <div class="ed-news-row">
     <span class="ed-news-date">2023.11</span>
@@ -98,7 +98,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row" data-cat="omni" data-order="3" data-default-col="left">
+  <article class="ed-pub-row" data-paper-id="omni-r1" data-cat="omni" data-order="3" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/omni-r1.png" alt="Omni-R1 Framework" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -124,7 +124,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row" data-cat="omni" data-order="4" data-default-col="left">
+  <article class="ed-pub-row" data-paper-id="csr" data-cat="omni" data-order="4" data-default-col="left">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/csr.png" alt="CSR Architecture" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -177,7 +177,7 @@ redirect_from:
   </article>
   </div>
   <div class="ed-pub-col" id="ed-pub-col-right">
-  <article class="ed-pub-row" data-cat="omni" data-order="2" data-default-col="right">
+  <article class="ed-pub-row" data-paper-id="ar-omni" data-cat="omni" data-order="2" data-default-col="right">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/ar-omni.png" alt="AR-Omni Architecture" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
@@ -204,7 +204,7 @@ redirect_from:
     </div>
   </div>
   </article>
-  <article class="ed-pub-row" data-cat="medical" data-order="5" data-default-col="right">
+  <article class="ed-pub-row" data-paper-id="tv-sam" data-cat="medical" data-order="5" data-default-col="right">
   <div class="ed-pub-grid">
     <div class="ed-pub-figure"><img src="/images/tvsam.jpg" alt="TV-SAM Overview" loading="lazy"><span class="ed-zoom-hint">Zoom ↗</span></div>
     <div class="ed-pub-body">
