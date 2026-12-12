@@ -500,6 +500,7 @@ h1::before,
   margin: 0 auto;
   border-radius: 50%;
   padding: 3.5px;
+  overflow: hidden;
   background: conic-gradient(from 0deg, var(--ed-accent), var(--ed-gold), var(--ed-rule-strong), var(--ed-accent));
   box-shadow: 0 8px 22px -12px rgba(140, 45, 56, 0.38);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
