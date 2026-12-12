@@ -324,6 +324,30 @@ h1::before,
   border-bottom-color: var(--ed-accent) !important;
 }
 
+.ed-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--ed-rule-strong);
+  background: var(--ed-surface);
+  color: var(--ed-ink-3);
+  font-family: var(--ed-font-mono);
+  font-size: 0.68rem;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.ed-cmd-btn:hover {
+  color: var(--ed-accent);
+  border-color: var(--ed-accent-border);
+  background: var(--ed-accent-soft);
+  transform: translateY(-1px);
+}
+
 .ed-menu-btn {
   display: none;
   align-items: center;
@@ -868,6 +892,17 @@ h1::before,
   color: var(--ed-ink) !important;
 }
 
+.ed-sec-zh {
+  font-family: 'Noto Serif SC', "Songti SC", "STSong", serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ed-ink-3);
+  opacity: 0.62;
+  margin-left: 0.18rem;
+  user-select: none;
+}
+
 .ed-bio p {
   margin: 0 0 0.92rem !important;
   font-size: 1rem !important;
@@ -959,7 +994,8 @@ h1::before,
   .ed-pulse-dot::after,
   .ed-time-dot,
   .ed-caret,
-  .ed-vmap-pin-halo {
+  .ed-vmap-pin-halo,
+  .ed-vmap-arc-flow {
     animation: none !important;
   }
 
@@ -1749,6 +1785,7 @@ h1::before,
   margin: 0;
   border-radius: 4px;
   border-bottom: 1.5px solid transparent;
+  cursor: pointer;
   transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
@@ -1926,6 +1963,30 @@ h1::before,
   fill: var(--ed-accent) !important;
   stroke: #1a1816;
   stroke-width: 1.1;
+}
+
+.ed-vmap-arc-bg {
+  fill: none;
+  stroke: rgba(140, 45, 56, 0.22);
+  stroke-width: 0.85;
+  stroke-dasharray: 2.5 3.5;
+  pointer-events: none;
+}
+
+.ed-vmap-arc-flow {
+  fill: none;
+  stroke: var(--ed-gold);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-dasharray: 14 140;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: ed-arc-glide 5.8s linear infinite;
+}
+
+@keyframes ed-arc-glide {
+  from { stroke-dashoffset: 154; }
+  to { stroke-dashoffset: 0; }
 }
 
 .ed-vmap-pin-halo {
@@ -2259,6 +2320,158 @@ h1::before,
   }
 }
 
+/* Frosted Glass Command Palette (⌘K / Ctrl+K)
+   ========================================================================== */
+
+.ed-cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1.25rem 2rem;
+  background: rgba(18, 16, 14, 0.52);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ed-cmd-overlay.is-open {
+  display: flex;
+}
+
+.ed-cmd-modal {
+  width: min(560px, 100%);
+  border-radius: 12px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule-strong);
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(196, 147, 84, 0.14);
+  overflow: hidden;
+  animation: ed-lb-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.82rem 1rem;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-cmd-prompt {
+  font-family: var(--ed-font-mono);
+  font-size: 0.82rem;
+  color: var(--ed-accent);
+  font-weight: 500;
+}
+
+.ed-cmd-input {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--ed-font-ui) !important;
+  font-size: 0.9rem !important;
+  color: var(--ed-ink) !important;
+}
+
+.ed-cmd-input::placeholder {
+  color: var(--ed-ink-3);
+}
+
+.ed-cmd-esc {
+  font-family: var(--ed-font-mono);
+  font-size: 0.64rem;
+  color: var(--ed-ink-3);
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--ed-rule);
+  background: var(--ed-bg-subtle);
+  cursor: pointer;
+}
+
+.ed-cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+
+.ed-cmd-group {
+  font-family: var(--ed-font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ed-ink-3);
+  padding: 0.45rem 0.6rem 0.25rem;
+}
+
+.ed-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ed-ink-2);
+  font-family: var(--ed-font-ui);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ed-cmd-item:hover,
+.ed-cmd-item.is-sel {
+  background: var(--ed-accent-soft);
+  color: var(--ed-ink);
+}
+
+.ed-cmd-item__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-cmd-item__meta {
+  font-family: var(--ed-font-mono);
+  font-size: 0.67rem;
+  color: var(--ed-ink-3);
+  flex-shrink: 0;
+}
+
+.ed-cmd-item.is-sel .ed-cmd-item__meta {
+  color: var(--ed-accent);
+}
+
+.ed-cmd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  border-top: 1px solid var(--ed-rule);
+  background: var(--ed-bg-subtle);
+  font-family: var(--ed-font-mono);
+  font-size: 0.65rem;
+  color: var(--ed-ink-3);
+}
+
+.ed-cmd-empty {
+  padding: 1.4rem 0.8rem;
+  text-align: center;
+  font-family: var(--ed-font-body);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ed-ink-3);
+}
+
 /* System-Adaptive Dark Palette (Warm Obsidian Paper & Luminous Burgundy)
    ========================================================================== */
 
@@ -2457,6 +2670,27 @@ h1::before,
     stroke: #faf8f4;
   }
 
+  .ed-cmd-btn {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(243, 239, 232, 0.08);
+  }
+
+  .ed-cmd-overlay {
+    background: rgba(8, 7, 6, 0.68);
+  }
+
+  .ed-cmd-modal {
+    box-shadow: 0 28px 80px -14px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(222, 176, 117, 0.16);
+  }
+
+  .ed-vmap-arc-bg {
+    stroke: rgba(224, 122, 134, 0.28);
+  }
+
+  .ed-vmap-arc-flow {
+    stroke: #f2c68a;
+    opacity: 0.92;
+  }
+
   .ed-vmap-pin-halo {
     fill: rgba(224, 122, 134, 0.28);
   }
@@ -2504,6 +2738,8 @@ h1::before,
   .ed-bib-copy,
   .ed-vmap-tip,
   .ed-top-btn,
+  .ed-cmd-btn,
+  .ed-cmd-overlay,
   .ed-lightbox {
     display: none !important;
   }
