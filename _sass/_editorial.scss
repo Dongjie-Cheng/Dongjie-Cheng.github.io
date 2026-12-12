@@ -545,21 +545,6 @@ h1::before,
   padding: 0 !important;
 }
 
-.ed-profile__avatar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.42) 50%, transparent 70%);
-  transform: translateX(-130%);
-  transition: transform 0.65s ease;
-  pointer-events: none;
-}
-
-.ed-profile__avatar:hover::after {
-  transform: translateX(130%);
-}
-
 .ed-profile__identity {
   margin-top: 0.72rem;
   text-align: center;
@@ -2533,10 +2518,6 @@ h1::before,
 
   .ed-profile {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 16px 34px -18px rgba(0, 0, 0, 0.6);
-  }
-
-  .ed-profile__avatar::after {
-    background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
   }
 
   .ed-cat-bubble {
