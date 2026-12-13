@@ -22,7 +22,7 @@ redirect_from:
   </div>
   <div class="ed-news-list">
   <div class="ed-news-row">
-    <span class="ed-news-date ed-news-date--latest">2026.11</span>
+    <span class="ed-news-date">2026.11</span>
     <p class="ed-news-text"><a href="https://arxiv.org/abs/2601.17761" target="_blank" rel="noopener noreferrer" class="ed-u-link" data-paper="ar-omni"><em>AR-Omni</em></a> was accepted by <strong>AAAI 2027</strong>.</p>
   </div>
   <div class="ed-news-row">
