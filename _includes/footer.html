@@ -1,13 +1,6 @@
 {% include base_path %}
 
 <div class="ed-footer__inner">
-  <div class="ed-footer__colophon ed-reveal" id="ed-colophon-sig" aria-hidden="true">
-    <svg class="ed-sig-svg" viewBox="0 0 180 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path class="ed-sig-stroke" d="M8 25 C10 11, 14 7, 19 8 C26 9, 27 21, 16 25 C12 26, 26 24, 33 21 C38 18, 41 14, 46 15 C42 15, 38 22, 44 23 C49 24, 55 17, 59 11 C57 18, 56 23, 59 23 C63 23, 66 17, 70 17 C74 17, 72 23, 77 23 C81 23, 84 18, 88 18 C92 18, 92 23, 96 22 C100 21, 104 17, 108 17 C112 17, 110 23, 115 22 C121 21, 126 17, 130 18 C134 19, 132 28, 126 29 C121 30, 128 21, 146 19" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect class="ed-sig-seal" x="155" y="10" width="15" height="15" rx="2.5" stroke="var(--ed-accent)" stroke-width="1.2"/>
-      <text class="ed-sig-seal-txt" x="162.5" y="20.2" text-anchor="middle" fill="var(--ed-accent)" font-size="8.2">程</text>
-    </svg>
-  </div>
   <div class="ed-footer__bar">
     <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} · {{ site.author.location }}</span>
     <span class="ed-footer__right">
