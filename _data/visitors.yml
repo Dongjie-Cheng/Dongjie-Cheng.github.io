@@ -1,14 +1,14 @@
 # Auto-updated daily by .github/workflows/update-citations.yml
-updated: "2026-12-13"
+updated: "2026-12-14"
 since: "Jan 9, 2025"
-pageviews: 2289
-visits: 1295
-last_30_days: 214
+pageviews: 2291
+visits: 1297
+last_30_days: 215
 countries_count: 49
 top_countries:
   - code: "US"
     name: "United States"
-    visits: 386
+    visits: 388
   - code: "HK"
     name: "Hong Kong"
     visits: 125
