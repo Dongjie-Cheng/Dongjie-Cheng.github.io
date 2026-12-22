@@ -1,9 +1,9 @@
 # Auto-updated daily by .github/workflows/update-citations.yml
-updated: "2026-12-21"
+updated: "2026-12-22"
 since: "Jan 9, 2025"
-pageviews: 2317
-visits: 1323
-last_30_days: 218
+pageviews: 2318
+visits: 1324
+last_30_days: 214
 countries_count: 49
 top_countries:
   - code: "US"
@@ -27,6 +27,6 @@ top_countries:
   - code: "SE"
     name: "Sweden"
     visits: 19
-  - code: "AE"
-    name: "United Arab Emirates"
-    visits: 17
+  - code: "KR"
+    name: "South Korea"
+    visits: 18
