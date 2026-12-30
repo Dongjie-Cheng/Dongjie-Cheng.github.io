@@ -1,9 +1,9 @@
 # Auto-updated daily by .github/workflows/update-citations.yml
-updated: "2026-12-29"
+updated: "2026-12-30"
 since: "Jan 9, 2025"
-pageviews: 2331
-visits: 1336
-last_30_days: 195
+pageviews: 2332
+visits: 1337
+last_30_days: 189
 countries_count: 49
 top_countries:
   - code: "US"
@@ -14,7 +14,7 @@ top_countries:
     visits: 125
   - code: "AU"
     name: "Australia"
-    visits: 87
+    visits: 88
   - code: "SG"
     name: "Singapore"
     visits: 84
